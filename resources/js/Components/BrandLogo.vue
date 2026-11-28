@@ -11,13 +11,13 @@ const props = defineProps({
 
 let seq = 0;
 const uid = 'jg' + (++seq) + Math.random().toString(36).slice(2, 6);
-const letters = computed(() => (props.tone === 'ink' ? '#0d0d14' : '#ffffff'));
+const letters = computed(() => (props.tone === 'ink' ? '#060c1f' : '#ffffff'));
 </script>
 
 <template>
     <svg v-if="variant === 'lockup'" viewBox="280 120 4570 2020" role="img" aria-label="Joow" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <linearGradient :id="uid" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#6366f1" /><stop offset="1" stop-color="#a855f7" /></linearGradient>
+            <linearGradient :id="uid" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#3b82f6" /><stop offset="1" stop-color="#06b6d4" /></linearGradient>
         </defs>
         <g :fill="letters" :stroke="letters">
             <path d="M890.61,724.2v931.12c0,66.36-2.18,120.49-6.54,162.39c-4.37,41.89-10.56,72.23-18.6,91c-45.59,116.64-142.46,174.96-290.6,174.96c-83.13,0-146.13-11.41-189.04-34.19c-42.89-22.8-64.35-55.98-64.35-99.55c0-32.18,9.72-58.49,29.16-78.93c19.45-20.46,44.92-30.67,76.42-30.67c4.02,0,10.56,0.5,19.61,1.51c9.05,1.01,22.47,2.17,40.22,3.52c17.75,1.34,29.99,2.01,36.7,2.01c36.86,0,61.5-14.42,73.91-43.24c12.4-28.83,18.6-80.44,18.6-154.85V724.2c0-54.3,12.73-95.18,38.21-122.68c25.47-27.48,58.98-41.23,100.55-41.23c40.22,0,72.9,13.57,98.04,40.72C878.04,628.17,890.61,669.24,890.61,724.2z M754.86,432.59c-38.21,0-70.89-11.72-98.04-35.19c-27.15-23.46-40.73-56.64-40.73-99.55c0-38.87,13.9-70.89,41.73-96.03c27.81-25.14,60.16-37.71,97.03-37.71c35.52,0,67.03,11.4,94.52,34.19c27.48,22.8,41.23,55.98,41.23,99.55c0,42.23-13.42,75.26-40.22,99.04C823.57,420.7,791.72,432.59,754.86,432.59z" />
@@ -33,7 +33,7 @@ const letters = computed(() => (props.tone === 'ink' ? '#0d0d14' : '#ffffff'));
 
     <svg v-else-if="variant === 'mark'" viewBox="1863 438 1700 1700" role="img" aria-label="Joow" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <linearGradient :id="uid" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#6366f1" /><stop offset="1" stop-color="#a855f7" /></linearGradient>
+            <linearGradient :id="uid" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#3b82f6" /><stop offset="1" stop-color="#06b6d4" /></linearGradient>
         </defs>
         <g :fill="`url(#${uid})`" :stroke="`url(#${uid})`">
             <path stroke-width="30" stroke-miterlimit="10" d="M2052.07,1122.85c3.22-355.41,292.88-643.56,654.17-643.56s654.17,288.13,654.17,643.56c0,0-14.44,238.82-117.08,366.42c0,0,2.77,15.26-20.8,0c-31.9-30.51-167.83-142.86-167.83-142.86s-11.1,4.16,2.77-31.9c18.03-31.9,38-83.7,45.35-183.32c16.42-222.56-177.79-404.07-397.1-404.07c-219.31,0-397.1,180.91-397.1,404.07c0,0-7.07,328.96,339.68,394.15c56.87,4.16,85.99,1.39,88.77,27.74s6.94,201.11,6.94,201.11s-2.77,18.03-20.8,19.42c-29.13-1.39-350.91,33.29-578.38-303.75C2083.81,1345.03,2050.86,1257.13,2052.07,1122.85z" />
@@ -43,7 +43,7 @@ const letters = computed(() => (props.tone === 'ink' ? '#0d0d14' : '#ffffff'));
 
     <svg v-else viewBox="0 0 512 512" role="img" aria-label="Joow" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <linearGradient :id="uid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1" /><stop offset="1" stop-color="#a855f7" /></linearGradient>
+            <linearGradient :id="uid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6" /><stop offset="1" stop-color="#06b6d4" /></linearGradient>
             <radialGradient :id="uid + 'h'" cx="0.2" cy="0.1" r="0.95"><stop offset="0" stop-color="#fff" stop-opacity="0.3" /><stop offset="0.6" stop-color="#fff" stop-opacity="0" /></radialGradient>
         </defs>
         <path d="M256 0C420 0 512 92 512 256C512 420 420 512 256 512C92 512 0 420 0 256C0 92 92 0 256 0Z" :fill="`url(#${uid})`" />

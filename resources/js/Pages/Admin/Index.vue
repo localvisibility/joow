@@ -259,7 +259,7 @@ const lastSeen = (r) => Object.values(r.activity || {}).map((a) => a.last).filte
                         <td class="px-3 py-3 text-slate-300">{{ r.email || '—' }}</td>
                         <td class="px-3 py-3 text-slate-300">{{ r.plan === 'liberte' ? 'Liberté' : r.plan === 'essentiel' ? 'Essentiel' : 'Pro' }}</td>
                         <td class="px-3 py-3">
-                            <span v-if="r.plan === 'liberte'" class="chip bg-violet-500/15 text-violet-300">Payé</span>
+                            <span v-if="r.plan === 'liberte'" class="chip bg-sky-500/15 text-sky-300">Payé</span>
                             <span v-else class="chip" :class="subStyle(r.sub)">{{ subLabel[r.sub] || r.sub || '—' }}</span>
                             <span v-if="r.cancel_at_end" class="chip ml-1 bg-amber-500/15 text-amber-300">fin programmée</span>
                         </td>
@@ -318,7 +318,7 @@ const lastSeen = (r) => Object.values(r.activity || {}).map((a) => a.last).filte
                         <td class="px-3 py-3">
                             <div class="flex flex-wrap gap-1">
                                 <span v-for="[k, ic, label] in ACT" :key="k" v-show="r.activity?.[k]" class="chip bg-white/[0.06] text-slate-200" :title="`${label} · ${r.activity?.[k]?.n} fois · dernière ${ago(r.activity?.[k]?.last)}`">{{ ic }} {{ r.activity?.[k]?.n }}</span>
-                                <button v-if="aiAsks(r)" type="button" @click="chatSite = r" class="chip bg-violet-500/15 text-violet-300 hover:bg-violet-500/25" title="Voir la conversation avec l'assistant IA">🤖 {{ aiAsks(r) }}</button>
+                                <button v-if="aiAsks(r)" type="button" @click="chatSite = r" class="chip bg-sky-500/15 text-sky-300 hover:bg-sky-500/25" title="Voir la conversation avec l'assistant IA">🤖 {{ aiAsks(r) }}</button>
                                 <span v-if="r.mails" class="chip bg-sky-500/15 text-sky-300" :title="r.mails.last.map((m) => (m.opened ? '✓ ouvert ' : (m.tracked ? '· non ouvert ' : '· (non suivi) ')) + ago(m.at) + ' · ' + m.subject).join('\n')">📬 {{ r.mails.opened }}/{{ r.mails.sent }}</span>
                                 <span v-if="r.messages?.length" class="chip bg-brand-500/15 text-brand-300" :title="r.messages.map((m) => ago(m.at) + ' · ' + m.subject).join('\n')">📨 {{ r.messages.length }}</span>
                                 <span v-if="r.offer_at" class="chip bg-rose-500/15 text-rose-300" :title="'Offre -30 % envoyée ' + ago(r.offer_at)">🎁</span>

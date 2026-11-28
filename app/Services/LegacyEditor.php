@@ -157,9 +157,9 @@ class LegacyEditor
         return <<<'HTML'
 <style>
 [data-lvt]{cursor:text;border-radius:3px;transition:background .15s,outline-color .15s;outline:1px dashed transparent;outline-offset:2px}
-[data-lvt]:hover{outline-color:rgba(99,102,241,.7);background:rgba(99,102,241,.06)}
-[data-lvt][contenteditable=true],[data-lvt][contenteditable=plaintext-only]{outline:2px solid #6366f1;background:rgba(99,102,241,.08)}
-img[data-lvi]{cursor:pointer}img[data-lvi]:hover{outline:3px solid rgba(99,102,241,.85);outline-offset:-3px}
+[data-lvt]:hover{outline-color:rgba(37,99,235,.7);background:rgba(37,99,235,.06)}
+[data-lvt][contenteditable=true],[data-lvt][contenteditable=plaintext-only]{outline:2px solid #2563eb;background:rgba(37,99,235,.08)}
+img[data-lvi]{cursor:pointer}img[data-lvi]:hover{outline:3px solid rgba(37,99,235,.85);outline-offset:-3px}
 .lv-chip{position:absolute;z-index:2147483000;display:inline-flex;align-items:center;gap:.35rem;border-radius:9999px;background:rgba(79,70,229,.95);color:#fff;font:600 12px/1 system-ui,sans-serif;padding:.45rem .7rem;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;border:0}
 [data-aos]{opacity:1!important;transform:none!important}
 </style>

@@ -9,7 +9,7 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#08080
 .icon{font-size:44px}
 h1{font-size:22px;margin:14px 0 8px;color:#fff}
 p{color:#94a3b8;line-height:1.55;margin:0}
-a.btn{display:inline-block;margin-top:22px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px}
+a.btn{display:inline-block;margin-top:22px;background:linear-gradient(135deg,#3b82f6,#06b6d4);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px}
 small{display:block;margin-top:26px;color:#475569;font-size:12px}
 </style>
 </head>

@@ -219,7 +219,7 @@ onUnmounted(() => { if (timer) clearInterval(timer); barObs?.disconnect(); });
 
             <!-- Fenêtre navigateur : dévoilement animé, bascule ordinateur / mobile -->
             <div class="unveil relative mx-auto transition-[max-width] duration-500" :class="device === 'mobile' ? 'max-w-[420px]' : 'max-w-6xl'">
-                <span v-for="n in 18" :key="n" class="confetti" :style="{ '--x': (Math.random() * 100) + '%', '--d': (0.2 + Math.random() * 0.8) + 's', '--r': (Math.random() * 360) + 'deg', background: ['#a78bfa','#f472b6','#34d399','#fbbf24','#60a5fa'][n % 5] }"></span>
+                <span v-for="n in 18" :key="n" class="confetti" :style="{ '--x': (Math.random() * 100) + '%', '--d': (0.2 + Math.random() * 0.8) + 's', '--r': (Math.random() * 360) + 'deg', background: ['#38bdf8','#f472b6','#34d399','#fbbf24','#60a5fa'][n % 5] }"></span>
                 <div class="glass overflow-hidden" :class="device === 'mobile' ? 'rounded-[2.2rem] border-[6px] border-ink-800' : 'rounded-2xl'">
                     <div v-if="device !== 'mobile'" class="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
                         <span class="h-3 w-3 rounded-full bg-rose-400/70"></span>
@@ -357,7 +357,7 @@ onUnmounted(() => { if (timer) clearInterval(timer); barObs?.disconnect(); });
 </template>
 
 <style scoped>
-.text-shimmer { background: linear-gradient(100deg,#818cf8 20%,#e879f9 40%,#38bdf8 60%,#818cf8 80%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
+.text-shimmer { background: linear-gradient(100deg,#60a5fa 20%,#22d3ee 40%,#38bdf8 60%,#60a5fa 80%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
 @keyframes shimmer { to { background-position: 200% center; } }
 /* Dévoilement du site : montée + ouverture en rideau, puis confettis discrets */
 .unveil { animation: unveil 1.1s cubic-bezier(.22,1,.36,1) both; }

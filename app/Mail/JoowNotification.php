@@ -25,7 +25,7 @@ class JoowNotification extends Mailable
         return new Content(view: 'emails.notification', with: $this->data + [
             'rows'  => [],
             'note'  => '',
-            'brand' => ['name' => 'Joow', 'accent' => '#6366f1', 'url' => 'https://app.joow.fr', 'phone' => null, 'address' => null, 'email' => null],
+            'brand' => ['name' => 'Joow', 'accent' => '#2563eb', 'url' => 'https://app.joow.fr', 'phone' => null, 'address' => null, 'email' => null],
         ]);
     }
 }

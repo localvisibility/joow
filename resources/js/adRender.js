@@ -59,7 +59,7 @@ export async function renderAd(cv, spec, brand, format = 'portrait') {
     let im = null; let err = '';
     try { im = await loadImg(spec.image); } catch { err = 'Photo inaccessible : choisissez-en une autre.'; }
     try { await document.fonts?.ready; } catch {}
-    const C = brand?.color || '#4f46e5', P = 72, story = format === 'story';
+    const C = brand?.color || '#2563eb', P = 72, story = format === 'story';
     const topSafe = story ? 220 : P, botSafe = story ? 300 : P;
     const cta = (spec.cta || 'En savoir plus') + '  →';
     const showRating = spec.showRating !== false && ratingText(brand);
@@ -171,7 +171,7 @@ export async function renderAd(cv, spec, brand, format = 'portrait') {
 /** Vignette de carrousel (carré) : slides = [{title, text}], index i sur n. */
 export async function renderSlide(cv, slide, i, n, brand, image, cta) {
     const W = 1080, H = 1080; cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
-    const C = brand?.color || '#4f46e5', P = 80;
+    const C = brand?.color || '#2563eb', P = 80;
     let im = null; try { im = await loadImg(image); } catch {}
     try { await document.fonts?.ready; } catch {}
     const last = i === n - 1, first = i === 0;

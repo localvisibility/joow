@@ -1359,8 +1359,8 @@ const statusLabel = computed(() => ({ idle: '', saving: 'Enregistrement…', sav
 .lbl { display: block; font-size: 12px; font-weight: 600; color: #94a3b8; }
 .lbl .fld { margin-top: 4px; }
 .fld { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); padding: 8px 10px; font-size: 13px; color: #e2e8f0; outline: none; }
-.fld:focus { border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99,102,241,.3); }
-select.fld option { background: #14141f; }
+.fld:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.3); }
+select.fld option { background: #0c1530; }
 .ptab { white-space: nowrap; border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: #94a3b8; transition: all .15s; }
 .ptab:hover { color: #fff; background: rgba(255,255,255,.05); }
 .ptab.on { color: #fff; background: rgba(255,255,255,.1); }

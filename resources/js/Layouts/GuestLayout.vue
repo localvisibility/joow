@@ -6,7 +6,7 @@ import BrandLogo from '@/Components/BrandLogo.vue';
 <template>
     <div class="relative flex min-h-screen items-center justify-center overflow-hidden bg-ink-950 bg-mesh px-4 py-10">
         <div class="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-brand-600/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-fuchsia-600/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-cyan-600/10 blur-3xl"></div>
 
         <div class="relative w-full max-w-md">
             <div class="mb-8 flex flex-col items-center">

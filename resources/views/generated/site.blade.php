@@ -376,16 +376,16 @@ footer.bg-slate-900{background:#07070b!important}
 @if($editMode)
 /* ── Mode édition (Studio Joow) ── */
 .joow-edit [data-edit]{cursor:text;border-radius:4px;outline:2px dashed transparent;outline-offset:3px;transition:outline-color .15s,background .15s}
-.joow-edit [data-edit]:hover{outline-color:rgba(99,102,241,.75)}
-.joow-edit [data-edit].joow-editing{outline:2px solid #6366f1 !important;background:rgba(99,102,241,.08);cursor:text}
+.joow-edit [data-edit]:hover{outline-color:rgba(37,99,235,.75)}
+.joow-edit [data-edit].joow-editing{outline:2px solid #2563eb !important;background:rgba(37,99,235,.08);cursor:text}
 .joow-edit [data-edit-img]{cursor:pointer}
-.joow-edit img[data-edit-img]:hover{outline:3px solid rgba(99,102,241,.85);outline-offset:-3px;filter:brightness(.92)}
+.joow-edit img[data-edit-img]:hover{outline:3px solid rgba(37,99,235,.85);outline-offset:-3px;filter:brightness(.92)}
 .joow-edit .marq{animation:none;width:auto;flex-wrap:wrap}
 .joow-edit .floaty{animation:none}
 .joow-edit .reveal{opacity:1;transform:none}
 .joow-edit [data-section]{position:relative}
 .joow-edit header[data-section]:hover::before{top:5.5rem}
-.joow-edit [data-section]:hover::before{content:attr(data-label);position:absolute;top:10px;left:10px;z-index:40;background:#6366f1;color:#fff;font:600 11px/1 'Plus Jakarta Sans',sans-serif;padding:6px 9px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.joow-edit [data-section]:hover::before{content:attr(data-label);position:absolute;top:10px;left:10px;z-index:40;background:#2563eb;color:#fff;font:600 11px/1 'Plus Jakarta Sans',sans-serif;padding:6px 9px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
 .joow-img-btn{position:absolute;z-index:30;display:inline-flex;align-items:center;gap:.4rem;background:#fff;color:#0f172a;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:.55rem .8rem;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);cursor:pointer;border:0}
 .joow-img-btn:hover{background:#eef2ff}
 @endif
@@ -467,12 +467,12 @@ img.joow-fit{object-fit:contain !important;background:#f8fafc}
 <!-- NAV -->
 @if(!empty($joowBar))
 {{-- Barre de l'aperçu (avant mise en ligne) : visible seulement quand le site est ouvert en plein écran --}}
-<div id="joow-bar" hidden style="position:fixed;inset:0 0 auto 0;z-index:9999;height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;background:rgba(10,10,18,.94);backdrop-filter:blur(10px);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;box-shadow:0 1px 0 rgba(255,255,255,.08)">
+<div id="joow-bar" hidden style="position:fixed;inset:0 0 auto 0;z-index:9999;height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;background:rgba(3,8,26,.94);backdrop-filter:blur(10px);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;box-shadow:0 1px 0 rgba(255,255,255,.08)">
   <a href="https://app.joow.fr/site/{{ $slug }}" style="display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;white-space:nowrap"><span style="font-size:16px">←</span><img src="https://app.joow.fr/brand/joow-mark.svg" alt="Joow" width="20" height="20"><span class="jb-l">Mon espace</span></a>
   <span class="jb-l" id="joow-bar-st" style="margin-left:6px;padding:4px 8px;border-radius:999px;background:rgba(251,191,36,.15);color:#fcd34d;font-size:11px;white-space:nowrap">Aperçu · pas encore en ligne</span>
   <span style="flex:1"></span>
   <a href="https://app.joow.fr/sites/{{ $slug }}/editeur" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;white-space:nowrap">✏️ <span>Modifier</span></a>
-  <a href="https://app.joow.fr/site/{{ $slug }}#publier" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;text-decoration:none;white-space:nowrap">🚀 <span>Mettre en ligne</span></a>
+  <a href="https://app.joow.fr/site/{{ $slug }}#publier" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;text-decoration:none;white-space:nowrap">🚀 <span>Mettre en ligne</span></a>
   <button type="button" id="joow-bar-x" aria-label="Masquer la barre" title="Voir le site comme un visiteur" style="margin-left:2px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#94a3b8;font-size:16px;cursor:pointer">✕</button>
 </div>
 <style>@media(max-width:640px){#joow-bar .jb-l{display:none!important}}html.joow-bar-on #nav{top:48px}html.joow-bar-on body{padding-top:48px}</style>

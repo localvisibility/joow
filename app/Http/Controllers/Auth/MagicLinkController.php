@@ -36,7 +36,7 @@ class MagicLinkController extends Controller
             'rows'  => [],
             'cta'   => ['label' => 'Me connecter', 'url' => $link],
             'note'  => "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet email.",
-            'brand' => ['name' => 'Joow', 'accent' => '#6366f1', 'url' => 'https://app.joow.fr', 'phone' => null, 'address' => null, 'email' => null],
+            'brand' => ['name' => 'Joow', 'accent' => '#2563eb', 'url' => 'https://app.joow.fr', 'phone' => null, 'address' => null, 'email' => null],
         ], function ($m) use ($email) {
             $m->to($email)->subject('Votre lien de connexion Joow');
         });

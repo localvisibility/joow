@@ -50,14 +50,14 @@
 /* ── Site vitrine joow.fr ── */
 .gen-mode { @apply rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-400 transition hover:border-white/30 hover:text-white; }
 .gen-mode.is-active { @apply border-brand-400 bg-brand-500/20 text-white; }
-.search-shell::before { content: ""; position: absolute; inset: -2px; border-radius: 1.1rem; background: linear-gradient(100deg, #818cf8, #e879f9, #38bdf8, #818cf8); background-size: 300% auto; animation: shimmer 6s linear infinite; opacity: .55; filter: blur(6px); z-index: 0; }
+.search-shell::before { content: ""; position: absolute; inset: -2px; border-radius: 1.1rem; background: linear-gradient(100deg, #60a5fa, #22d3ee, #38bdf8, #60a5fa); background-size: 300% auto; animation: shimmer 6s linear infinite; opacity: .55; filter: blur(6px); z-index: 0; }
 .search-shell > input { position: relative; z-index: 1; background: #0f1019 !important; }
 @keyframes shimmer { to { background-position: 300% center; } }
-.text-shimmer { background: linear-gradient(100deg, #818cf8 20%, #e879f9 40%, #38bdf8 60%, #818cf8 80%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
+.text-shimmer { background: linear-gradient(100deg, #60a5fa 20%, #22d3ee 40%, #38bdf8 60%, #60a5fa 80%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
 .aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .aurora::before, .aurora::after { content: ""; position: absolute; width: 60vw; height: 60vw; border-radius: 50%; filter: blur(90px); opacity: .35; animation: aurora 18s ease-in-out infinite alternate; }
-.aurora::before { left: -15vw; top: -20vw; background: radial-gradient(circle at 30% 30%, #6366f1, transparent 60%); }
-.aurora::after { right: -20vw; top: -10vw; background: radial-gradient(circle at 60% 40%, #a855f7, transparent 60%); animation-delay: -9s; }
+.aurora::before { left: -15vw; top: -20vw; background: radial-gradient(circle at 30% 30%, #3b82f6, transparent 60%); }
+.aurora::after { right: -20vw; top: -10vw; background: radial-gradient(circle at 60% 40%, #06b6d4, transparent 60%); animation-delay: -9s; }
 @keyframes aurora { from { transform: translate(0, 0) scale(1); } to { transform: translate(6vw, 8vw) scale(1.15); } }
 .grain { position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }

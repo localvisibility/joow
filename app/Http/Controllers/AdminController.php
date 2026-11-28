@@ -462,7 +462,7 @@ class AdminController extends Controller
         \Illuminate\Support\Facades\Mail::send('emails.notification', [
             'title' => $fill($data['subject']), 'intro' => $fill($data['message']), 'rows' => [], 'cta' => $cta,
             'note' => 'Vous pouvez répondre directement à cet email.',
-            'brand' => ['name' => 'Joow', 'accent' => '#6366f1', 'url' => 'https://joow.fr', 'phone' => null, 'address' => null, 'email' => null],
+            'brand' => ['name' => 'Joow', 'accent' => '#2563eb', 'url' => 'https://joow.fr', 'phone' => null, 'address' => null, 'email' => null],
         ], fn ($m) => $m->to($to)->replyTo($request->user()->email)->subject($fill($data['subject'])));
 
         $sd = $site->site_data ?? [];

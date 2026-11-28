@@ -23,7 +23,7 @@ const tiles = computed(() => [
     { label: 'Demandes', value: props.kpi.leads, color: 'text-brand-400', icon: '📩' },
     { label: 'Réservations', value: props.kpi.reservations, color: 'text-emerald-300', icon: '📅' },
     { label: 'Taux de conversion', value: props.kpi.conversion + ' %', color: 'text-amber-300', icon: '🎯' },
-    { label: 'Conversations IA', value: props.kpi.bot, color: 'text-violet-300', icon: '🤖' },
+    { label: 'Conversations IA', value: props.kpi.bot, color: 'text-sky-300', icon: '🤖' },
 ]);
 </script>
 
@@ -55,18 +55,18 @@ const tiles = computed(() => [
         <div class="glass mt-6 rounded-2xl p-5">
             <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
                 <p class="font-display font-bold text-white">Évolution sur {{ days }} jours</p>
-                <div class="flex gap-4 text-xs text-slate-400"><span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-indigo-400"></span>Visites</span><span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-fuchsia-400"></span>Demandes</span><span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>Réservations</span></div>
+                <div class="flex gap-4 text-xs text-slate-400"><span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-blue-400"></span>Visites</span><span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-cyan-400"></span>Demandes</span><span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>Réservations</span></div>
             </div>
             <svg :viewBox="`0 0 ${W} ${H}`" class="w-full" @mouseleave="hover = null">
-                <defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818cf8" stop-opacity=".35"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></linearGradient></defs>
+                <defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa" stop-opacity=".35"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs>
                 <g v-for="t in ticks" :key="t.v"><line :x1="P.l" :x2="W - P.r" :y1="t.y" :y2="t.y" stroke="rgba(255,255,255,.06)"/><text :x="P.l - 6" :y="t.y + 4" text-anchor="end" font-size="10" fill="#64748b">{{ t.v }}</text></g>
                 <path :d="area('views')" fill="url(#gv)"/>
-                <path :d="path('views')" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linejoin="round"/>
-                <path :d="path('leads')" fill="none" stroke="#e879f9" stroke-width="2" stroke-linejoin="round"/>
+                <path :d="path('views')" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round"/>
+                <path :d="path('leads')" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>
                 <path :d="path('reservations')" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
                 <g v-for="(d, i) in series" :key="d.day">
                     <rect :x="x(i) - 8" :y="P.t" width="16" :height="H - P.t - P.b" fill="transparent" @mouseenter="hover = i"/>
-                    <circle v-if="hover === i" :cx="x(i)" :cy="y(d.views)" r="4" fill="#818cf8"/>
+                    <circle v-if="hover === i" :cx="x(i)" :cy="y(d.views)" r="4" fill="#60a5fa"/>
                 </g>
                 <text v-for="d in labels" :key="d.day" :x="x(series.indexOf(d))" :y="H - 8" text-anchor="middle" font-size="10" fill="#64748b">{{ fmtDay(d.day) }}</text>
             </svg>

@@ -488,9 +488,9 @@ const dayCfg = (d) => { if (!cfg.hours[d]) cfg.hours[d] = { closed: false, lunch
 .lbl { display: block; font-size: 12px; font-weight: 600; color: #94a3b8; }
 .lbl .fld { margin-top: 4px; }
 .fld { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); padding: 8px 10px; font-size: 13px; color: #e2e8f0; outline: none; color-scheme: dark; }
-.fld:focus { border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99,102,241,.3); }
+.fld:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,.3); }
 .fld:disabled { opacity: .4; }
-select.fld option { background: #14141f; }
+select.fld option { background: #0c1530; }
 .fade-enter-active, .fade-leave-active { transition: opacity .2s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 </style>

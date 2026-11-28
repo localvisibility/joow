@@ -113,7 +113,7 @@ const built = computed(() => ({
     render: ['render', 'done'].includes(currentStep.value) || props.ready,
 }));
 const heroUrl = computed(() => p.value.hero || photos.value[0] || null);
-const accent = computed(() => p.value.color || '#6366f1');
+const accent = computed(() => p.value.color || '#3b82f6');
 
 onMounted(() => {
     raf = requestAnimationFrame(tick);
@@ -204,7 +204,7 @@ onUnmounted(() => { cancelAnimationFrame(raf); clearInterval(scriptTimer); clear
                         </div>
                     </div>
                     <!-- bande finale -->
-                    <div class="mx-3 mb-3 rounded-xl p-3 text-center text-[11px] font-semibold" :class="built.render ? 'text-white' : 'gen-shimmer text-transparent'" :style="built.render ? { background: `linear-gradient(135deg, ${accent}, #7c3aed)` } : {}">{{ built.render ? (p.sector ? `${p.sector} · ${p.city || ''}` : 'Mise en ligne…') : '…' }}</div>
+                    <div class="mx-3 mb-3 rounded-xl p-3 text-center text-[11px] font-semibold" :class="built.render ? 'text-white' : 'gen-shimmer text-transparent'" :style="built.render ? { background: `linear-gradient(135deg, ${accent}, #0891b2)` } : {}">{{ built.render ? (p.sector ? `${p.sector} · ${p.city || ''}` : 'Mise en ligne…') : '…' }}</div>
                     <div v-if="ready" class="absolute inset-0 grid place-items-center bg-ink-950/70 backdrop-blur-sm"><span class="rounded-full bg-emerald-500/20 px-4 py-2 text-sm font-semibold text-emerald-200">✓ Aperçu généré</span></div>
                 </div>
                 <p class="mt-3 px-1 text-center text-[11px] text-slate-500">{{ built.render ? 'Dernières optimisations avant affichage…' : (site.source === 'questionnaire' ? 'Le site se construit en direct à partir de vos réponses.' : (site.source === 'refonte' ? 'Le site se construit en direct à partir de votre site actuel.' : 'Le site se construit en direct à partir de votre fiche et de vos photos.')) }}</p>
@@ -214,7 +214,7 @@ onUnmounted(() => { cancelAnimationFrame(raf); clearInterval(scriptTimer); clear
 </template>
 
 <style scoped>
-.gen-bar { background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8, #6366f1); background-size: 300% 100%; animation: genBar 2.2s linear infinite; box-shadow: 0 0 24px rgba(129, 140, 248, .55); transition: width .35s ease-out; }
+.gen-bar { background: linear-gradient(90deg, #3b82f6, #06b6d4, #38bdf8, #3b82f6); background-size: 300% 100%; animation: genBar 2.2s linear infinite; box-shadow: 0 0 24px rgba(129, 140, 248, .55); transition: width .35s ease-out; }
 @keyframes genBar { to { background-position: 300% 0; } }
 .gen-cursor { animation: genBlink 1s steps(2) infinite; color: #a5b4fc; }
 @keyframes genBlink { 50% { opacity: 0; } }

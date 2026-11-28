@@ -28,7 +28,7 @@ const reportError = (err, info = '') => {
         bar.id = 'joow-js-error';
         bar.setAttribute('role', 'alert');
         bar.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;display:flex;gap:14px;align-items:center;max-width:min(92vw,640px);padding:14px 18px;border-radius:14px;background:#1c1c2b;color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 60px rgba(0,0,0,.6);font:500 14px/1.4 Inter,system-ui,sans-serif';
-        bar.innerHTML = '<span>Oups, une erreur d\'affichage s\'est produite. Vos modifications enregistrées sont conservées.</span><button type="button" style="flex:none;border:0;border-radius:10px;padding:8px 14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#6366f1,#a855f7);cursor:pointer">Recharger</button>';
+        bar.innerHTML = '<span>Oups, une erreur d\'affichage s\'est produite. Vos modifications enregistrées sont conservées.</span><button type="button" style="flex:none;border:0;border-radius:10px;padding:8px 14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#3b82f6,#06b6d4);cursor:pointer">Recharger</button>';
         bar.querySelector('button').onclick = () => location.reload();
         document.body.appendChild(bar);
     }

@@ -1,5 +1,5 @@
 @php
-    $accent = $brand['accent'] ?? '#4f46e5';
+    $accent = $brand['accent'] ?? '#2563eb';
     $rows = $rows ?? [];
 @endphp
 <!DOCTYPE html>

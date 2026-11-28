@@ -42,7 +42,7 @@ const cards = computed(() => [
     { label: 'Sites', value: props.stats.sites, accent: 'text-white' },
     ...(props.isAdmin ? [{ label: 'Clients', value: props.stats.clients, accent: 'text-brand-400' }] : []),
     { label: 'En ligne', value: props.stats.online, accent: 'text-emerald-300' },
-    { label: 'Aperçus', value: props.stats.previews, accent: 'text-violet-300' },
+    { label: 'Aperçus', value: props.stats.previews, accent: 'text-sky-300' },
 ]);
 
 const liveUrl = (s) => s.custom_domain
