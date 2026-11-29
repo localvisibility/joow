@@ -63,14 +63,14 @@
         </div>
         <div class="reveal grid grid-cols-2 gap-4 sm:gap-7">
             <figure class="film" data-parallax="0.04">
-                <div class="film-frame">
+                <div class="film-frame keep-dark">
                     <video data-film="resto" src="/showcase/joow-resto.mp4" poster="/showcase/joow-resto.jpg" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 h-full w-full object-cover"></video>
                     <button type="button" class="film-sound" data-film-sound="resto" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span class="hidden sm:inline">Son</span></button>
                 </div>
                 <figcaption class="mt-4"><p class="font-display text-lg font-bold text-white">Restaurant</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Réservation de table · Confirmation en 1 clic · Avis Google</p></figcaption>
             </figure>
             <figure class="film sm:mt-16" data-parallax="0.09">
-                <div class="film-frame">
+                <div class="film-frame keep-dark">
                     <video data-film="chambres" src="/showcase/joow-chambres.mp4" poster="/showcase/joow-chambres.jpg" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 h-full w-full object-cover"></video>
                     <button type="button" class="film-sound" data-film-sound="chambres" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span class="hidden sm:inline">Son</span></button>
                 </div>

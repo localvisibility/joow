@@ -1,6 +1,7 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
 import BrandLogo from '@/Components/BrandLogo.vue';
+import ThemeToggle from '@/Components/ThemeToggle.vue';
 </script>
 
 <template>
@@ -8,6 +9,7 @@ import BrandLogo from '@/Components/BrandLogo.vue';
         <div class="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-brand-600/20 blur-3xl"></div>
         <div class="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-cyan-600/10 blur-3xl"></div>
 
+        <ThemeToggle class="absolute right-4 top-4 z-10" />
         <div class="relative w-full max-w-md">
             <div class="mb-8 flex flex-col items-center">
                 <Link href="/" class="block" aria-label="Joow"><BrandLogo class="h-12 w-auto" /></Link>

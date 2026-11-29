@@ -15,6 +15,7 @@
 <html lang="fr" class="scroll-smooth" data-app="{{ $appUrl }}" data-pixel="{{ config('services.meta.pixel_id') }}" data-gtm="{{ config('services.gtm.id') }}" data-track='@json($track)'>
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('joow-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 @include('partials.gtag')

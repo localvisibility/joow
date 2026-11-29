@@ -1,5 +1,5 @@
 <section id="generateur" class="relative mx-auto max-w-5xl px-5 py-20">
-    <div class="cta-final relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-ink-900 px-6 py-14 text-center sm:px-12">
+    <div class="cta-final relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-ink-900 px-6 py-14 text-center sm:px-12 keep-dark">
         <div class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-500/30 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-cyan-500/25 blur-3xl"></div>
         <p class="relative text-xs font-bold uppercase tracking-[0.3em] text-brand-400">{{ $kicker ?? 'Essayez, c\'est gratuit' }}</p>

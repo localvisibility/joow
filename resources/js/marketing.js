@@ -103,3 +103,6 @@ $$('[data-film-sound]').forEach((btn) => btn.addEventListener('click', () => {
 }));
 
 initMotion(document);
+
+/* ── Thème clair / sombre ── */
+$$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => { const light = document.documentElement.classList.toggle('light'); try { localStorage.setItem('joow-theme', light ? 'light' : 'dark'); } catch (e) {} }));

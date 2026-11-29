@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 import BrandLogo from '@/Components/BrandLogo.vue';
+import ThemeToggle from '@/Components/ThemeToggle.vue';
 import HelpBubble from '@/Components/HelpBubble.vue';
 
 const page = usePage();
@@ -89,6 +90,7 @@ const isActive = (name) => { try { return route().current(name); } catch (e) { r
                         <p class="truncate text-sm font-semibold text-white">{{ page.props.auth.user.name }}</p>
                         <p class="truncate text-xs text-slate-500">{{ page.props.auth.user.email }}</p>
                     </div>
+                    <ThemeToggle class="shrink-0 !h-9 !w-9" />
                     <Link :href="route('logout')" method="post" as="button" class="shrink-0 rounded-lg p-2 text-slate-500 transition hover:bg-white/5 hover:text-white" title="Déconnexion">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     </Link>
@@ -102,7 +104,7 @@ const isActive = (name) => { try { return route().current(name); } catch (e) { r
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
             <Link :href="route('dashboard')" class="block" aria-label="Joow"><BrandLogo class="h-7 w-auto" /></Link>
-            <Link :href="route('sites.create')" class="grid h-10 w-10 place-items-center rounded-xl bg-brand-gradient text-white shadow-glow"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"/></svg></Link>
+            <div class="flex items-center gap-2"><ThemeToggle class="!h-10 !w-10" /><Link :href="route('sites.create')" class="grid h-10 w-10 place-items-center rounded-xl bg-brand-gradient text-white shadow-glow"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"/></svg></Link></div>
         </header>
 
         <!-- Mobile drawer -->

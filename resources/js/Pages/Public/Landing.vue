@@ -2,6 +2,7 @@
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import BrandLogo from '@/Components/BrandLogo.vue';
+import ThemeToggle from '@/Components/ThemeToggle.vue';
 import { initMotion } from '@/motion';
 import { track } from '@/tracking';
 
@@ -342,6 +343,7 @@ onUnmounted(() => {
                         <button @click="goTo('faq')" class="rounded-lg px-3 py-2 transition hover:text-white">FAQ</button>
                     </nav>
                     <div class="flex items-center gap-2">
+                        <ThemeToggle />
                         <Link :href="route('login')" class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-300 transition hover:text-white">Se connecter</Link>
                         <button @click="scrollToSearch" class="btn-brand hidden text-sm sm:inline-flex">Créer mon site</button>
                     </div>
@@ -451,7 +453,7 @@ onUnmounted(() => {
                     <!-- Scène 3D : site desktop + mobile qui tournent par secteur -->
                     <div class="reveal relative mx-auto w-full max-w-[640px] lg:max-w-none" @pointerenter="stageHover = true" @pointerleave="stageHover = false; offTilt()" @pointermove="onTilt">
                         <div class="stage" :style="tilt">
-                            <div class="browser-frame stage-desktop">
+                            <div class="browser-frame stage-desktop keep-dark">
                                 <div class="browser-bar">
                                     <span class="dot bg-rose-400/70"></span><span class="dot bg-amber-400/70"></span><span class="dot bg-emerald-400/70"></span>
                                     <span class="url">{{ current.domain }}.joow.fr</span>
@@ -463,16 +465,16 @@ onUnmounted(() => {
                                     </TransitionGroup>
                                 </div>
                             </div>
-                            <div class="phone-frame stage-phone">
+                            <div class="phone-frame stage-phone keep-dark">
                                 <div class="phone-notch"></div>
                                 <TransitionGroup name="xfade">
                                     <img v-for="s in showcase" v-show="s.key === current.key" :key="s.key" :src="s.mobile" :alt="s.name" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" />
                                 </TransitionGroup>
                             </div>
                             <!-- Puces flottantes -->
-                            <div class="float-chip chip-a"><svg class="h-4 w-4 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><path :d="icons.star"/></svg><span><strong>4.8</strong> · 327 avis Google</span></div>
-                            <div class="float-chip chip-b"><svg class="h-4 w-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path :d="icons.check"/></svg><span>Nouvelle réservation · 20h30 · 4 couv.</span></div>
-                            <div class="float-chip chip-c"><svg class="h-4 w-4 text-brand-400" viewBox="0 0 24 24" fill="currentColor"><path :d="icons.bolt"/></svg><span>Généré en <strong>84 s</strong></span></div>
+                            <div class="float-chip chip-a keep-dark"><svg class="h-4 w-4 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><path :d="icons.star"/></svg><span><strong>4.8</strong> · 327 avis Google</span></div>
+                            <div class="float-chip chip-b keep-dark"><svg class="h-4 w-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path :d="icons.check"/></svg><span>Nouvelle réservation · 20h30 · 4 couv.</span></div>
+                            <div class="float-chip chip-c keep-dark"><svg class="h-4 w-4 text-brand-400" viewBox="0 0 24 24" fill="currentColor"><path :d="icons.bolt"/></svg><span>Généré en <strong>84 s</strong></span></div>
                         </div>
                         <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
                             <button v-for="(s, i) in showcase" :key="s.key" type="button" @click="stage = i" class="rounded-full border px-3 py-1.5 text-xs font-semibold transition" :class="i === stage ? 'border-brand-500/60 bg-brand-500/15 text-white' : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'">{{ s.sector }}</button>
@@ -547,7 +549,7 @@ onUnmounted(() => {
                     </div>
                     <div class="reveal grid grid-cols-2 gap-4 sm:gap-7">
                         <figure v-for="(f, i) in metierFilms" :key="f.key" class="film" :class="i === 1 ? 'sm:mt-16' : ''" :data-parallax="i === 1 ? 0.09 : 0.04">
-                            <div class="film-frame">
+                            <div class="film-frame keep-dark">
                                 <video :data-film="f.key" :src="f.src" :poster="f.poster" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 h-full w-full object-cover"></video>
                                 <button type="button" @click="toggleSound(f.key)" class="film-sound" :aria-label="soundOn === f.key ? 'Couper le son' : 'Activer le son'">
                                     <svg v-if="soundOn === f.key" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
@@ -578,7 +580,7 @@ onUnmounted(() => {
                         <button v-for="(s, i) in showcase" :key="s.key" type="button" @click="tab = i" class="rounded-full border px-4 py-2 text-sm font-semibold transition" :class="i === tab ? 'border-brand-500/60 bg-brand-500/15 text-white shadow-glow' : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'">{{ s.sector }}</button>
                     </div>
                     <div class="reveal grid gap-6 lg:grid-cols-[1fr_300px]">
-                        <button type="button" @click="lightbox = tabSite" class="browser-frame group text-left">
+                        <button type="button" @click="lightbox = tabSite" class="browser-frame group text-left keep-dark">
                             <div class="browser-bar">
                                 <span class="dot bg-rose-400/70"></span><span class="dot bg-amber-400/70"></span><span class="dot bg-emerald-400/70"></span>
                                 <span class="url">{{ tabSite.domain }}.joow.fr</span>
@@ -597,7 +599,7 @@ onUnmounted(() => {
                                 <li v-for="t in tabSite.tags" :key="t" class="flex items-center gap-2 text-sm text-slate-200"><span class="grid h-5 w-5 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path :d="icons.check"/></svg></span>{{ t }}</li>
                             </ul>
                             <div class="mt-auto pt-6">
-                                <div class="phone-frame mx-auto h-64 w-32"><div class="phone-notch"></div><img :src="tabSite.mobile" :alt="tabSite.name" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" /></div>
+                                <div class="phone-frame mx-auto h-64 w-32 keep-dark"><div class="phone-notch"></div><img :src="tabSite.mobile" :alt="tabSite.name" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" /></div>
                                 <p class="mt-3 text-center text-xs text-slate-500">Parfait sur mobile, là où 8 clients sur 10 vous cherchent.</p>
                             </div>
                         </div>
@@ -608,7 +610,7 @@ onUnmounted(() => {
                 <div class="marquee-mask relative mt-14">
                     <div class="flex w-max gap-6 marquee-left">
                         <button v-for="(s, i) in rowA" :key="'a'+i" type="button" @click="lightbox = s" class="group w-[320px] shrink-0 sm:w-[420px]">
-                            <div class="browser-frame">
+                            <div class="browser-frame keep-dark">
                                 <div class="browser-bar"><span class="dot bg-rose-400/70"></span><span class="dot bg-amber-400/70"></span><span class="dot bg-emerald-400/70"></span><span class="url">{{ s.domain }}.joow.fr</span></div>
                                 <div class="relative aspect-[16/10] overflow-hidden">
                                     <img :src="s.img" :alt="s.name" loading="lazy" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" />
@@ -621,7 +623,7 @@ onUnmounted(() => {
                 <div class="marquee-mask relative mt-6">
                     <div class="flex w-max gap-6 marquee-right">
                         <button v-for="(s, i) in rowB" :key="'b'+i" type="button" @click="lightbox = s" class="group w-[320px] shrink-0 sm:w-[420px]">
-                            <div class="browser-frame">
+                            <div class="browser-frame keep-dark">
                                 <div class="browser-bar"><span class="dot bg-rose-400/70"></span><span class="dot bg-amber-400/70"></span><span class="dot bg-emerald-400/70"></span><span class="url">{{ s.domain }}.joow.fr</span></div>
                                 <div class="relative aspect-[16/10] overflow-hidden">
                                     <img :src="s.img" :alt="s.name" loading="lazy" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" />
@@ -767,7 +769,7 @@ onUnmounted(() => {
                         </ul>
                     </div>
                     <div class="reveal">
-                        <div class="browser-frame tilt-hover">
+                        <div class="browser-frame tilt-hover keep-dark">
                             <div class="browser-bar"><span class="dot bg-rose-400/70"></span><span class="dot bg-amber-400/70"></span><span class="dot bg-emerald-400/70"></span><span class="url">app.joow.fr/studio</span></div>
                             <img src="/showcase/studio.webp" alt="Le Studio Joow" class="w-full" loading="lazy" />
                         </div>
@@ -943,7 +945,7 @@ onUnmounted(() => {
 
             <!-- ═══ CTA FINAL ═══ -->
             <section class="mx-auto max-w-5xl px-5 pb-24 pt-10">
-                <div class="reveal cta-final relative overflow-hidden rounded-[2rem] p-10 text-center sm:p-16">
+                <div class="reveal cta-final relative overflow-hidden rounded-[2rem] p-10 text-center sm:p-16 keep-dark">
                     <div class="relative">
                         <h2 class="font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Votre site <em class="serif text-brand-200">vous attend.</em></h2>
                         <p class="mx-auto mt-4 max-w-lg text-lg text-slate-300">Cherchez votre établissement et voyez le résultat en 90 secondes. C'est gratuit, sans carte bancaire.</p>
@@ -978,7 +980,7 @@ onUnmounted(() => {
         <Transition name="fade">
             <div v-if="lightbox" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur" @click="lightbox = null">
                 <div class="w-full max-w-5xl" @click.stop>
-                    <div class="browser-frame shadow-2xl">
+                    <div class="browser-frame shadow-2xl keep-dark">
                         <div class="browser-bar"><span class="dot bg-rose-400/70"></span><span class="dot bg-amber-400/70"></span><span class="dot bg-emerald-400/70"></span><span class="url">{{ lightbox.domain }}.joow.fr</span></div>
                         <div class="max-h-[75vh] overflow-y-auto"><img :src="lightbox.full" :alt="lightbox.name" class="w-full" /></div>
                     </div>

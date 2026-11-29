@@ -2,7 +2,7 @@
 <footer class="relative mt-24 border-t border-white/[0.06] bg-ink-900/60">
     <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-            <img src="/brand/joow-logo-white.svg" alt="Joow" class="h-8 w-auto" width="96" height="32">
+            <img src="/brand/joow-logo-white.svg" alt="Joow" class="logo-on-dark h-8 w-auto" width="96" height="32"><img src="/brand/joow-logo-ink.svg" alt="Joow" class="logo-on-light h-8 w-auto" width="96" height="32">
             <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">Le site professionnel de chaque commerce, artisan et indépendant, généré par IA à partir de ses informations réelles et modifiable en quelques clics.</p>
             <a href="#generateur" class="btn-brand mt-6 !px-5 !py-2.5 text-sm">Créer mon site gratuitement</a>
         </div>
