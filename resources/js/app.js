@@ -7,6 +7,7 @@ import ConsentBanner from './Components/ConsentBanner.vue';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
+import { applyTheme, scopeFor } from './theme';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -66,3 +67,6 @@ createInertiaApp({
         color: '#4B5563',
     },
 });
+
+// Thème : l'espace Joow s'ouvre en clair, le site vitrine en bleu nuit (sauf choix mémorisé)
+router.on('navigate', (e) => applyTheme(scopeFor(e.detail.page.component)));

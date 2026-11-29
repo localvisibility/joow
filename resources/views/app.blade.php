@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
-<script>try{if(localStorage.getItem('joow-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<script>(function(){var s=@json(str_starts_with($page['component'] ?? '', 'Public/') ? 'site' : 'app'),k=s==='app'?'joow-theme-app':'joow-theme',v=null;try{v=localStorage.getItem(k)}catch(e){}document.documentElement.dataset.themeScope=s;if((v||(s==='app'?'light':'dark'))==='light')document.documentElement.classList.add('light')})()</script>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         @include('partials.gtag')

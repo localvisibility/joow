@@ -1,9 +1,6 @@
 <script setup>
-// Bascule thème clair / sombre, mémorisée sur l'appareil (le bleu nuit reste le thème par défaut)
-function toggle() {
-    const light = document.documentElement.classList.toggle('light');
-    try { localStorage.setItem('joow-theme', light ? 'light' : 'dark'); } catch (e) {}
-}
+// Bascule thème clair / sombre (mémorisée séparément pour l'espace Joow et pour le site vitrine)
+import { toggleTheme as toggle } from '@/theme';
 </script>
 
 <template>

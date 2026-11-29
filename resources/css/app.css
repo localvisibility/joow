@@ -199,3 +199,7 @@ html.light #mnav.is-scrolled { background: rgba(244,246,251,.88); }
 html.light .theme-toggle { border-color: rgba(15,23,42,.12); color: #334155; }
 html.light .theme-toggle:hover { background: rgba(15,23,42,.06); color: #0b1220; }
 .theme-toggle .t-sun { display: none; } html.light .theme-toggle .t-sun { display: block; } html.light .theme-toggle .t-moon { display: none; }
+/* Dégradés sombres (bandeaux, fondus) : ramenés aux tons clairs */
+html.light [class*="from-ink-"]:not(.keep-dark *, .keep-dark) { --tw-gradient-from: #f4f6fb var(--tw-gradient-from-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html.light [class*="via-ink-"]:not(.keep-dark *, .keep-dark) { --tw-gradient-stops: var(--tw-gradient-from), #f4f6fb var(--tw-gradient-via-position), var(--tw-gradient-to); }
+html.light [class*="to-ink-"]:not(.keep-dark *, .keep-dark) { --tw-gradient-to: #eaf1fb var(--tw-gradient-to-position); }

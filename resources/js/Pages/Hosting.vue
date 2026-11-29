@@ -68,7 +68,7 @@ const included = [
             </div>
         </div>
 
-        <div v-if="offline.length || !online.length" class="mt-5 overflow-hidden rounded-2xl bg-gradient-to-r from-ink-800 to-ink-700 p-6 sm:flex sm:items-center sm:gap-5">
+        <div v-if="offline.length || !online.length" class="mt-5 overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-r from-ink-800 to-ink-700 p-6 sm:flex sm:items-center sm:gap-5">
             <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-gradient text-2xl shadow-glow">🚀</span>
             <div class="mt-3 sm:mt-0">
                 <p class="font-display text-lg font-bold text-white">Hébergement professionnel tout inclus</p>
