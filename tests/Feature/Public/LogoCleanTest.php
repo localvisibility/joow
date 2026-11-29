@@ -27,6 +27,7 @@ class LogoCleanTest extends TestCase
         }));
         $url = app(LogoStudio::class)->removeBackground('/media/clos/logo.png');
         $this->assertNotNull($url);
+        $this->assertStringStartsWith('http', $url); // absolu : le site est servi sur son propre sous-domaine
         preg_match('#/media/clos/(.+)$#', $url, $m);
         $out = imagecreatefromstring(Storage::disk('local')->get('uploads/clos/'.$m[1]));
         $this->assertSame(127, imagecolorsforindex($out, imagecolorat($out, 2, 2))['alpha']);
@@ -49,7 +50,7 @@ class LogoCleanTest extends TestCase
     {
         $s = LogoStudio::settings(['business' => ['logo' => '/media/a/l.png'], 'brand' => ['clean' => '/media/a/logo-clean-x.png', 'clean_for' => '/media/a/l.png']]);
         $this->assertFalse($s['show_name']);
-        $this->assertSame('/media/a/logo-clean-x.png', $s['logo']);
+        $this->assertSame(url('/media/a/logo-clean-x.png'), $s['logo']); // ancienne adresse relative rendue absolue
         $this->assertTrue(LogoStudio::settings(['brand' => ['logo' => '/media/a/l.png', 'show_name' => true]])['show_name']);
     }
 }

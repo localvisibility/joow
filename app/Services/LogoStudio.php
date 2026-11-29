@@ -28,7 +28,8 @@ class LogoStudio
         $logo = ! empty($b['hide']) ? null : ($b['logo'] ?? ($siteData['business']['logo'] ?? null));
         // Logo détouré automatiquement (fond uni retiré) : utilisé tant que la source n'a pas changé
         if ($logo && ! empty($b['clean']) && ($b['clean_for'] ?? null) === $logo) {
-            $logo = $b['clean'];
+            // Anciennes versions : adresse relative « /media/… », rendue absolue
+            $logo = str_starts_with($b['clean'], '/') ? url($b['clean']) : $b['clean'];
         }
 
         return [
@@ -142,7 +143,8 @@ class LogoStudio
         $png = (string) ob_get_clean();
         $name = $this->images->storePng($png, $m[1], 'logo-clean');
 
-        return $name ? '/media/'.$m[1].'/'.$name : null;
+        // Adresse absolue : le site est servi sur son propre sous-domaine, une adresse relative y serait introuvable
+        return $name ? route('media.show', [$m[1], $name]) : null;
     }
 
     private function median(array $v): int
