@@ -32,6 +32,7 @@
     </div>
 </section>
 
+<div class="slab slab-white">
 <section class="mx-auto max-w-7xl px-5 py-16">
     <div class="mx-auto max-w-2xl text-center"><p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Pourquoi {{ $city['loc'] }}</p><h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Un site de {{ $label }} pensé pour les {{ $city['gentile'] }}</h2></div>
     <div class="stagger mt-12 grid gap-5 md:grid-cols-2">
@@ -45,6 +46,7 @@
         <p class="mt-4 text-xs text-slate-500">La liste exacte de vos communes se modifie en quelques clics dans le Studio.</p></div>
     <div class="reveal glass rounded-3xl p-7"><p class="text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Ce que l'on cherche</p><h2 class="mt-3 font-display text-2xl font-bold text-white">Requêtes locales visées</h2><ul class="mt-4 space-y-2 text-sm text-slate-300">@foreach($searches as $s)<li class="flex gap-2"><span class="text-brand-400">🔍</span><span>{{ $s }}</span></li>@endforeach</ul><p class="mt-4 text-xs text-slate-500">Titres, premières phrases et section zone sont rédigés autour de votre métier et de {{ $city['name'] }}.</p></div>
 </section>
+</div>
 
 <section class="mx-auto max-w-7xl px-5 py-16">
     <div class="mx-auto max-w-2xl text-center"><p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Ce que votre site contient</p><h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-4xl">Le modèle {{ $cfg['label'] }}, appliqué {{ $city['loc'] }}</h2><p class="reveal mt-4 text-slate-400">{{ $family['pitch'] ?? '' }}</p></div>
@@ -60,6 +62,7 @@
     <div class="mt-8 space-y-3">@foreach($faq as $f)<details class="reveal glass group rounded-2xl p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white"><span>{{ $f['q'] }}</span><span class="text-brand-400 transition group-open:rotate-45">+</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-400">{{ $f['a'] }}</p></details>@endforeach</div>
 </section>
 
+<div class="slab">
 @if(count($posts))
 <section class="mx-auto max-w-7xl px-5 py-12"><div class="flex items-end justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Conseils</p><h2 class="mt-2 font-display text-3xl font-bold text-white">Articles pour les {{ $noun['plur'] }}</h2></div><a href="{{ route('marketing.blog') }}" class="hidden text-sm font-semibold text-brand-400 hover:text-white sm:block">Tout le blog →</a></div><div class="stagger mt-8 grid gap-5 md:grid-cols-3">@foreach($posts as $p)@include('marketing.partials.post-card', ['p' => $p])@endforeach</div></section>
 @endif
@@ -70,5 +73,6 @@
     <p class="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-slate-500">{{ $cfg['label'] }} dans d'autres villes</p>
     <div class="mt-4 flex flex-wrap gap-2">@foreach($nearby as $n)<a href="{{ route('marketing.local', [$sector, $n['slug']]) }}" class="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-brand-400/60 hover:text-white">{{ $n['name'] }}</a>@endforeach <a href="{{ route('marketing.sector', $sector) }}" class="rounded-full border border-brand-400/40 px-4 py-2 text-sm font-semibold text-brand-400 hover:text-white">Toutes les villes →</a></div>
 </section>
+</div>
 @include('marketing.partials.cta', ['title' => 'Votre site de '.$label.' '.$city['loc'].', maintenant.', 'text' => $closing])
 @endsection

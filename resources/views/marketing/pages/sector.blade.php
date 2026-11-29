@@ -23,6 +23,7 @@
     </div>
 </section>
 
+<div class="slab slab-white">
 <section class="mx-auto max-w-7xl px-5 py-20">
     <div class="mx-auto max-w-2xl text-center"><p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Ce que votre site contient</p><h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Pensé pour {{ $label }}, pas pour « une entreprise »</h2><p class="reveal mt-4 text-lg text-slate-400">Le modèle {{ $cfg['label'] }} privilégie {{ $family['proof'] }}. Palette « {{ $cfg['label'] }} », typographie {{ $cfg['font'] }}, thème {{ $cfg['theme'] === 'dark' ? 'sombre' : 'clair' }}.</p></div>
     <div class="stagger mt-12 grid gap-5 md:grid-cols-3">
@@ -38,6 +39,7 @@
         <ol class="stagger mt-6 space-y-4">@foreach([['Tapez votre nom', 'Votre fiche Google apparaît. Pas de fiche ? Cinq questions. Déjà un site ? Collez son adresse.'], ['L\'IA construit', 'Métier détecté, textes rédigés à partir de vos avis, photos analysées, couleurs de votre marque.'], ['Vous ajustez et publiez', 'Deux clics par retouche dans le Studio. En ligne quand c\'est parfait, à partir de 39 € HT par mois.']] as $i => [$t, $d])<li class="reveal flex gap-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-gradient font-bold text-white">{{ $i + 1 }}</span><span><span class="block font-semibold text-white">{{ $t }}</span><span class="text-sm text-slate-400">{{ $d }}</span></span></li>@endforeach</ol>
     </div>
 </section>
+</div>
 
 <section class="mx-auto max-w-3xl px-5 py-16">
     <h2 class="reveal text-center font-display text-3xl font-bold text-white">Questions fréquentes des {{ $label }}s</h2>
@@ -48,6 +50,7 @@
     </div>
 </section>
 
+<div class="slab">
 @if(count($posts))
 <section class="mx-auto max-w-7xl px-5 py-16"><div class="flex items-end justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Conseils</p><h2 class="mt-2 font-display text-3xl font-bold text-white">Articles pour votre métier</h2></div><a href="{{ route('marketing.blog') }}" class="hidden text-sm font-semibold text-brand-400 hover:text-white sm:block">Tout le blog →</a></div><div class="stagger mt-8 grid gap-5 md:grid-cols-3">@foreach($posts as $p)@include('marketing.partials.post-card', ['p' => $p])@endforeach</div></section>
 @endif
@@ -57,5 +60,6 @@
 @if(count($cities))
 <section class="mx-auto max-w-7xl px-5 py-10"><p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Votre ville</p><div class="mt-4 flex flex-wrap gap-2">@foreach($cities as $c)<a href="{{ route('marketing.local', [$key, $c['slug']]) }}" class="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-brand-400/60 hover:text-white">{{ $c['name'] }}</a>@endforeach</div></section>
 @endif
+</div>
 @include('marketing.partials.cta', ['title' => 'Votre site de '.$label.', maintenant.', 'text' => 'Tapez votre nom, regardez le résultat dans 90 secondes. Gratuit jusqu\'à la mise en ligne.'])
 @endsection

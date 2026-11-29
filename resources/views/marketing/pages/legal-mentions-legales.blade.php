@@ -2,6 +2,7 @@
 @php $mail = config('mail.from.address', 'contact@joow.fr'); @endphp
 @section('content')
 @include('marketing.partials.page-head', ['kicker' => 'Légal', 'heading' => 'Mentions légales', 'lead' => 'Informations légales relatives au site joow.fr et au service Joow, conformément à la loi pour la confiance dans l\'économie numérique.'])
+<div class="slab slab-white slab-page">
 <section class="mx-auto max-w-3xl px-5 prose-joow">
     <h2>Éditeur</h2>
     <p>Le site joow.fr, le sous-domaine app.joow.fr et le service Joow sont édités par :</p>
@@ -44,4 +45,5 @@
     <p>Conception et réalisation : GMD COM. Icônes : Font Awesome (licence CC BY 4.0). Polices : Google Fonts. Photographies d'illustration : Unsplash, Pexels, Pixabay.</p>
     <p><em>Dernière mise à jour : 27 octobre 2026.</em></p>
 </section>
+</div>
 @endsection

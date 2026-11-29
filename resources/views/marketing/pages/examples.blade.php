@@ -1,6 +1,7 @@
 @extends('marketing.layout')
 @section('content')
 @include('marketing.partials.page-head', ['kicker' => 'Exemples', 'heading' => 'Des sites générés, pas des maquettes', 'lead' => 'Chaque exemple a été produit par Joow à partir d\'une fiche Google : textes, photos, couleurs et modules sont ceux du métier. Les noms ont été modifiés.'])
+<div class="slab slab-white slab-page">
 <section class="mx-auto max-w-7xl px-5 pb-10">
     <div class="space-y-16">
         @foreach($examples as $i => $e)@php $c = $sectors[$e['sector']]; @endphp
@@ -11,5 +12,6 @@
         @endforeach
     </div>
 </section>
+</div>
 @include('marketing.partials.cta', ['title' => 'Et le vôtre ?', 'text' => 'Le meilleur exemple, c\'est votre propre site. Tapez votre nom, il est prêt dans 90 secondes.'])
 @endsection

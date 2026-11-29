@@ -2,6 +2,7 @@
 @php $mail = config('joow.support.email', 'contact@joow.fr'); $pro = config('marketing.pricing.pro.price', 39); $lib = config('marketing.pricing.liberte.price', 349); $ess = config('joow.plans.essentiel.price', 19); $refund = (int) config('joow.refund_days', 0); @endphp
 @section('content')
 @include('marketing.partials.page-head', ['kicker' => 'Légal', 'heading' => 'Conditions générales d\'utilisation et de vente', 'lead' => 'Ce que vous obtenez, ce que vous payez, ce que chacun s\'engage à faire. Version applicable à compter du 28 novembre 2026.'])
+<div class="slab slab-white slab-page">
 <section class="mx-auto max-w-3xl px-5 prose-joow">
     <h2>1. Objet et acceptation</h2>
     <p>Les présentes conditions régissent l'accès et l'utilisation du service Joow (ci-après « le Service »), édité par <strong>GMD COM</strong>, SASU au capital de 1 800 €, 70 rue Damrémont, 75018 Paris, RCS Paris 882 334 733, TVA FR20 882 334 733 (ci-après « Joow »). Le Service permet à un professionnel de générer un site internet par intelligence artificielle à partir de sa fiche Google Business Profile, de son site existant ou d'un questionnaire, de le modifier, de l'héberger, de le publier et d'y activer des modules (réservation, devis, rendez-vous, assistant, etc.).</p>
@@ -101,4 +102,5 @@
     <p>Les présentes conditions sont soumises au droit français. En cas de différend, les parties recherchent d'abord une solution amiable par écrit à <a href="mailto:{{ $mail }}">{{ $mail }}</a>. À défaut d'accord sous 30 jours, le litige relève des tribunaux compétents du ressort de la Cour d'appel de Paris pour les Clients professionnels, nonobstant pluralité de défendeurs ou appel en garantie. Le Client ayant la qualité de consommateur conserve la faculté de saisir le médiateur de la consommation mentionné dans les <a href="{{ route('marketing.legal', 'mentions-legales') }}">mentions légales</a> et les juridictions territorialement compétentes selon le Code de procédure civile.</p>
     <p><em>Version du 27 octobre 2026.</em></p>
 </section>
+</div>
 @endsection

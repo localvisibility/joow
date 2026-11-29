@@ -139,6 +139,19 @@ let genTimer = null;
 /* ───────────────────────── Contenu ───────────────────────── */
 const sectors = ['Restaurant', 'Coiffure & beauté', 'Plombier', 'Électricien', 'Rénovation', 'Hôtel & gîte', 'Ostéopathe', 'Dentiste', 'Garage', 'Immobilier', 'Avocat', 'Expert-comptable', 'Architecte', 'Bien-être', 'Commerce', 'Assurance', 'Conseil', 'Photographe', 'Fleuriste', 'Boulangerie'];
 const sectorRow = [...sectors, ...sectors];
+const metierFilms = [
+    { key: 'resto', label: 'Restaurant', src: '/showcase/joow-resto.mp4', poster: '/showcase/joow-resto.jpg', pts: ['Réservation de table', 'Confirmation en 1 clic', 'Avis Google'] },
+    { key: 'chambres', label: "Chambres d'hôtes", src: '/showcase/joow-chambres.mp4', poster: '/showcase/joow-chambres.jpg', pts: ['Calendrier des chambres', 'Réservation en direct', 'Sync Airbnb / Booking'] },
+];
+const soundOn = ref(null);
+function toggleSound(key) {
+    document.querySelectorAll('video[data-film]').forEach((v) => {
+        const on = v.dataset.film === key && soundOn.value !== key;
+        v.muted = !on;
+        if (on) { v.currentTime = 0; v.play().catch(() => {}); }
+    });
+    soundOn.value = soundOn.value === key ? null : key;
+}
 
 const modules = [
     { key: 'resa', icon: 'calendar', t: 'Réservation de table', d: 'Créneaux, capacité par service, confirmation instantanée, rappel SMS la veille. Vos clients réservent à 23h, vous dormez.', big: true },
@@ -446,6 +459,7 @@ onUnmounted(() => {
                 </section>
             </div>
 
+            <div class="slab slab-white">
             <!-- ═══ BANDE MÉTIERS ═══ -->
             <section class="border-y border-white/[0.05] bg-white/[0.015] py-4">
                 <div class="marquee-mask">
@@ -456,11 +470,11 @@ onUnmounted(() => {
             </section>
 
             <!-- ═══ COMMENT ÇA MARCHE (simulation) ═══ -->
-            <section class="mx-auto max-w-7xl px-5 py-24">
+            <section class="mx-auto max-w-7xl px-5 py-24 sm:py-32">
                 <div class="grid items-center gap-12 lg:grid-cols-2">
                     <div>
-                        <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Comment ça marche</p>
-                        <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Pas de brief. Pas de graphiste.<br class="hidden sm:block"> <em class="serif text-brand-300">Pas d'attente.</em></h2>
+                        <p class="reveal eyebrow"><span>01</span>Comment ça marche</p>
+                        <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Pas de brief. Pas de graphiste.<br class="hidden sm:block"> <em class="serif text-brand-300">Pas d'attente.</em></h2>
                         <p class="reveal mt-4 max-w-lg text-lg text-slate-400">Votre fiche Google contient déjà tout : vos photos, vos avis, vos horaires. Joow s'en sert pour construire un site complet, puis vous laisse la main.</p>
                         <div class="mt-8 space-y-4">
                             <div class="reveal flex gap-4"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-gradient font-display font-bold text-white">1</span><div><h3 class="font-display text-lg font-bold text-white">Trouvez votre établissement</h3><p class="text-sm text-slate-400">Tapez son nom, on le retrouve instantanément sur Google.</p></div></div>
@@ -494,12 +508,45 @@ onUnmounted(() => {
                     </div>
                 </div>
             </section>
+            </div>
+
+            <!-- ═══ UN SITE POUR CHAQUE MÉTIER (vidéos) ═══ -->
+            <section id="metiers" class="relative mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:py-32">
+                <div class="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+                    <div>
+                        <p class="reveal eyebrow"><span>02</span>Pour chaque métier</p>
+                        <h2 class="reveal mt-4 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Un site pensé<br>pour <em class="serif text-brand-300">votre métier.</em></h2>
+                        <p class="reveal mt-5 max-w-lg text-lg text-slate-400">Pas un modèle générique : Joow adapte le design, les textes et les fonctionnalités à votre activité. Une réservation de table pour un restaurant, un calendrier des chambres pour des chambres d'hôtes, une demande de devis pour un artisan.</p>
+                        <div class="reveal mt-8 flex flex-wrap gap-2">
+                            <span v-for="s in sectors.slice(0, 12)" :key="s" class="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-slate-300">{{ s }}</span>
+                            <span class="rounded-full border border-brand-400/40 bg-brand-500/10 px-3.5 py-1.5 text-sm font-semibold text-brand-300">+ d'autres métiers</span>
+                        </div>
+                        <button @click="scrollToSearch" class="btn-brand reveal mt-9">Voir le site de mon métier →</button>
+                    </div>
+                    <div class="reveal grid grid-cols-2 gap-4 sm:gap-7">
+                        <figure v-for="(f, i) in metierFilms" :key="f.key" class="film" :class="i === 1 ? 'sm:mt-16' : ''">
+                            <div class="film-frame">
+                                <video :data-film="f.key" :src="f.src" :poster="f.poster" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 h-full w-full object-cover"></video>
+                                <button type="button" @click="toggleSound(f.key)" class="film-sound" :aria-label="soundOn === f.key ? 'Couper le son' : 'Activer le son'">
+                                    <svg v-if="soundOn === f.key" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+                                    <svg v-else class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+                                    <span class="hidden sm:inline">{{ soundOn === f.key ? 'Son activé' : 'Son' }}</span>
+                                </button>
+                            </div>
+                            <figcaption class="mt-4">
+                                <p class="font-display text-lg font-bold text-white">{{ f.label }}</p>
+                                <p class="mt-1 text-xs leading-relaxed text-slate-400">{{ f.pts.join(' · ') }}</p>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
 
             <!-- ═══ VITRINE ═══ -->
             <section id="exemples" class="relative scroll-mt-20 py-20">
                 <div class="mx-auto mb-10 max-w-7xl px-5 text-center">
-                    <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">La vitrine Joow</p>
-                    <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Des sites qui donnent <em class="serif text-brand-300">envie de cliquer</em></h2>
+                    <p class="reveal eyebrow"><span>03</span>La vitrine Joow</p>
+                    <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Des sites qui donnent <em class="serif text-brand-300">envie de cliquer</em></h2>
                     <p class="reveal mx-auto mt-4 max-w-xl text-lg text-slate-400">Chaque métier a sa propre identité : typographie, palette, animations, sections. Survolez pour faire défiler.</p>
                 </div>
 
@@ -565,11 +612,12 @@ onUnmounted(() => {
                 <div class="mt-12 text-center"><button @click="scrollToSearch" class="btn-brand">Voir le mien en 90 secondes →</button></div>
             </section>
 
+            <div class="slab">
             <!-- ═══ MODULES ═══ -->
-            <section id="modules" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24">
+            <section id="modules" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:py-32">
                 <div class="mb-12 text-center">
-                    <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Modules inclus</p>
-                    <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Un site qui travaille pour vous,<br class="hidden sm:block"> <em class="serif text-brand-300">même quand vous dormez</em></h2>
+                    <p class="reveal eyebrow"><span>04</span>Modules inclus</p>
+                    <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Un site qui travaille pour vous,<br class="hidden sm:block"> <em class="serif text-brand-300">même quand vous dormez</em></h2>
                     <p class="reveal mx-auto mt-4 max-w-2xl text-lg text-slate-400">Réservations, paiements, assistant IA, WhatsApp, avis… Les modules s'activent en un clic depuis votre espace : essayez-les ci-dessous. Les demandes arrivent dans votre boîte de réception Joow, par email et par SMS.</p>
                 </div>
 
@@ -674,13 +722,14 @@ onUnmounted(() => {
 
                 <p class="reveal mt-8 text-center text-sm text-slate-500">Toutes les demandes, réservations et messages arrivent dans <strong class="text-slate-300">votre espace Joow</strong>, par email et par SMS. Rien ne se perd.</p>
             </section>
+            </div>
 
             <!-- ═══ STUDIO ═══ -->
             <section id="studio" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24">
                 <div class="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
                     <div>
-                        <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Le Studio</p>
-                        <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Modifiez tout en 2 clics.<br><em class="serif text-brand-300">Ou demandez à l'IA.</em></h2>
+                        <p class="reveal eyebrow"><span>05</span>Le Studio</p>
+                        <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Modifiez tout en 2 clics.<br><em class="serif text-brand-300">Ou demandez à l'IA.</em></h2>
                         <p class="reveal mt-4 max-w-lg text-lg text-slate-400">Cliquez un texte, il devient modifiable. Cliquez une photo, remplacez-la. Réordonnez les sections, changez les couleurs, construisez votre formulaire. Et pour le reste, un mot à l'assistant.</p>
                         <div class="reveal mt-6 flex flex-wrap gap-2">
                             <span class="ai-chip">« Rends le ton plus chaleureux »</span>
@@ -704,11 +753,12 @@ onUnmounted(() => {
                 </div>
             </section>
 
+            <div class="slab slab-white">
             <!-- ═══ COMPARATIF ═══ -->
-            <section class="mx-auto max-w-5xl px-5 py-20">
-                <div class="mb-10 text-center">
-                    <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Pourquoi Joow</p>
-                    <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Le résultat d'une agence.<br class="hidden sm:block"> <em class="serif text-brand-300">Sans le prix, sans l'attente.</em></h2>
+            <section class="mx-auto max-w-5xl px-5 py-24 sm:py-28">
+                <div class="mb-12 text-center">
+                    <p class="reveal eyebrow"><span>06</span>Pourquoi Joow</p>
+                    <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Le résultat d'une agence.<br class="hidden sm:block"> <em class="serif text-brand-300">Sans le prix, sans l'attente.</em></h2>
                 </div>
                 <div class="reveal glass overflow-hidden rounded-3xl">
                     <div class="overflow-x-auto">
@@ -733,12 +783,13 @@ onUnmounted(() => {
                     </div>
                 </div>
             </section>
+            </div>
 
             <!-- ═══ AVANT / APRÈS (interactif) ═══ -->
             <section class="mx-auto max-w-6xl px-5 py-20">
                 <div class="mb-10 text-center">
-                    <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Avant · après</p>
-                    <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Votre fiche Google,<br class="hidden sm:block"> <em class="serif text-brand-300">transformée en vrai site.</em></h2>
+                    <p class="reveal eyebrow"><span>07</span>Avant · après</p>
+                    <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Votre fiche Google,<br class="hidden sm:block"> <em class="serif text-brand-300">transformée en vrai site.</em></h2>
                     <p class="reveal mx-auto mt-4 max-w-2xl text-lg text-slate-400">Faites glisser le curseur : à gauche ce que vos clients voient aujourd'hui, à droite ce que Joow en fait.</p>
                 </div>
                 <div class="reveal mb-5 flex flex-wrap justify-center gap-2">
@@ -772,13 +823,14 @@ onUnmounted(() => {
                 <p class="reveal mt-4 text-center text-xs text-slate-500">Exemples de démonstration. Le vôtre est généré à partir de votre propre fiche.</p>
             </section>
 
+            <div class="slab">
             <!-- ═══ SIMULATEUR ═══ -->
-            <section class="mx-auto max-w-5xl px-5 py-16">
+            <section class="mx-auto max-w-5xl px-5 pb-8 pt-24 sm:pt-28">
                 <div class="reveal spot glass relative overflow-hidden rounded-[2rem] p-8 sm:p-12">
                     <div class="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-brand-600/20 blur-3xl"></div>
                     <div class="relative grid items-center gap-10 lg:grid-cols-2">
                         <div>
-                            <p class="text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Simulateur</p>
+                            <p class="eyebrow"><span>08</span>Simulateur</p>
                             <h2 class="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">Combien peut vous <em class="serif text-brand-300">rapporter</em> votre site ?</h2>
                             <p class="mt-3 text-slate-400">Indiquez vos propres chiffres. Un site qui reçoit des demandes en ligne travaille aussi la nuit et le dimanche.</p>
                             <label class="mt-7 block text-sm text-slate-300">Nouveaux clients par mois grâce au site : <b class="text-white">{{ roi.leads }}</b>
@@ -799,10 +851,10 @@ onUnmounted(() => {
             </section>
 
             <!-- ═══ TARIFS ═══ -->
-            <section id="tarifs" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
+            <section id="tarifs" class="mx-auto max-w-6xl scroll-mt-20 px-5 pb-24 pt-16 sm:pb-28">
                 <div class="mb-10 text-center">
                     <p class="reveal inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300">Aperçu 100 % gratuit · vous ne payez qu'au moment de publier</p>
-                    <h2 class="reveal mt-4 font-display text-3xl font-bold text-white sm:text-5xl">Simple, <em class="serif text-brand-300">sans engagement.</em></h2>
+                    <h2 class="reveal mt-4 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Simple, <em class="serif text-brand-300">sans engagement.</em></h2>
                 </div>
                 <div class="grid gap-5 lg:grid-cols-3">
                     <div class="reveal spot relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8">
@@ -851,6 +903,7 @@ onUnmounted(() => {
                 <p v-if="plans.refund_days" class="reveal mt-7 text-center text-sm font-semibold text-emerald-300">✓ Satisfait ou remboursé {{ plans.refund_days }} jours</p>
                 <p class="reveal mt-2 text-center text-xs text-slate-500">Prix HT. Paiement sécurisé par Stripe. Aucun frais caché, aucune commission sur vos réservations.</p>
             </section>
+            </div>
 
             <!-- ═══ FAQ ═══ -->
             <section id="faq" class="mx-auto max-w-3xl scroll-mt-20 px-5 py-20">
@@ -870,7 +923,7 @@ onUnmounted(() => {
             <section class="mx-auto max-w-5xl px-5 pb-24 pt-10">
                 <div class="reveal cta-final relative overflow-hidden rounded-[2rem] p-10 text-center sm:p-16">
                     <div class="relative">
-                        <h2 class="font-display text-3xl font-bold text-white sm:text-5xl">Votre site <em class="serif text-brand-200">vous attend.</em></h2>
+                        <h2 class="font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Votre site <em class="serif text-brand-200">vous attend.</em></h2>
                         <p class="mx-auto mt-4 max-w-lg text-lg text-slate-300">Cherchez votre établissement et voyez le résultat en 90 secondes. C'est gratuit, sans carte bancaire.</p>
                         <button @click="scrollToSearch" class="btn-brand mt-8 !px-8 !py-4 text-base">Créer mon site maintenant →</button>
                         <p class="mt-4 text-xs text-slate-400"><span v-if="stats.sites >= 100">{{ displaySites.toLocaleString('fr-FR') }}+ sites créés · </span>Aperçu gratuit · sans engagement<span v-if="plans.refund_days"> · satisfait ou remboursé {{ plans.refund_days }} jours</span></p>
@@ -1004,7 +1057,7 @@ onUnmounted(() => {
 .typing span { height: 6px; width: 6px; border-radius: 9999px; background: #94a3b8; animation: blink 1.2s infinite; }
 .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
 @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
-.ai-chip { border-radius: 9999px; border: 1px solid rgba(129,140,248,.35); background: rgba(59,130,246,.1); padding: .4rem .85rem; font-size: .8rem; color: #c7d2fe; }
+.ai-chip { border-radius: 9999px; border: 1px solid rgba(96,165,250,.35); background: rgba(59,130,246,.1); padding: .4rem .85rem; font-size: .8rem; color: #bfdbfe; }
 
 /* CTA final */
 .cta-final { background: radial-gradient(80% 120% at 50% 0%, rgba(59,130,246,.35), rgba(6,12,31,.9) 60%), #060c1f; border: 1px solid rgba(255,255,255,.08); }
@@ -1019,4 +1072,5 @@ onUnmounted(() => {
   .aurora, .text-shimmer, .marquee-left, .marquee-right, .marquee-left-slow, .float-chip, .search-shell::before, .cta-final::before, .mock-toast { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
 </style>

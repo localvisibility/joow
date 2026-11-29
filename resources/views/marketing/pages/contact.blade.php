@@ -1,6 +1,7 @@
 @extends('marketing.layout')
 @section('content')
 @include('marketing.partials.page-head', ['kicker' => 'Contact', 'heading' => 'Parlons de votre site', 'lead' => 'Une question avant de vous lancer, un souci sur votre site, une suggestion ? Nous répondons sous 24 h ouvrées, en français, par un humain.'])
+<div class="slab slab-white slab-page">
 <section class="mx-auto max-w-xl px-5">
     @if(session('status'))<div class="rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">{{ session('status') }}</div>@else
     <form method="post" action="{{ route('marketing.contact.send') }}" class="glass space-y-4 rounded-3xl p-6 sm:p-8">
@@ -16,5 +17,6 @@
     </form>
     @endif
 </section>
+</div>
 @include('marketing.partials.cta')
 @endsection

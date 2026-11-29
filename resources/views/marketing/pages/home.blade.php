@@ -29,6 +29,7 @@
 </section>
 
 {{-- ═══ Bandeau métiers ═══ --}}
+<div class="slab slab-white">
 <section class="relative border-y border-white/[0.06] bg-ink-900/40 py-5">
     <p class="mb-3 text-center text-[11px] font-bold uppercase tracking-[0.3em] text-slate-500">{{ $stats['sectors'] }} métiers, chacun son modèle</p>
     <div class="overflow-hidden"><div class="marquee">@foreach(array_merge($sectors, $sectors) as $s)<a href="{{ route('marketing.sector', $s['key']) }}" class="flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300 transition hover:border-brand-400/60 hover:text-white">{{ $s['label'] }}</a>@endforeach</div></div>
@@ -37,8 +38,8 @@
 {{-- ═══ Comment ça marche ═══ --}}
 <section class="mx-auto max-w-7xl px-5 py-24">
     <div class="mx-auto max-w-2xl text-center">
-        <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Comment ça marche</p>
-        <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Pas de brief. Pas de graphiste. Pas d'attente.</h2>
+        <p class="reveal eyebrow"><span>01</span>Comment ça marche</p>
+        <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Pas de brief. Pas de graphiste. Pas d'attente.</h2>
         <p class="reveal mt-4 text-lg text-slate-400">Trois points de départ, un même résultat : un site complet, qui vous ressemble, prêt à encaisser des demandes.</p>
     </div>
     <div class="stagger mt-14 grid gap-5 md:grid-cols-3">
@@ -47,14 +48,44 @@
         @endforeach
     </div>
 </section>
+</div>
+
+{{-- ═══ Un site pour chaque métier (vidéos) ═══ --}}
+<section class="mx-auto max-w-7xl px-5 py-24 sm:py-32">
+    <div class="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+        <div>
+            <p class="reveal eyebrow"><span>02</span>Pour chaque métier</p>
+            <h2 class="reveal mt-4 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Un site pensé<br>pour votre métier.</h2>
+            <p class="reveal mt-5 max-w-lg text-lg text-slate-400">Pas un modèle générique : Joow adapte le design, les textes et les fonctionnalités à votre activité. Une réservation de table pour un restaurant, un calendrier des chambres pour des chambres d'hôtes, une demande de devis pour un artisan.</p>
+            <div class="reveal mt-8 flex flex-wrap gap-2">@foreach(array_slice($sectors, 0, 12) as $s)<a href="{{ route('marketing.sector', $s['key']) }}" class="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-slate-300 transition hover:border-white/30 hover:text-white">{{ $s['label'] }}</a>@endforeach<a href="{{ route('marketing.sectors') }}" class="rounded-full border border-brand-400/40 bg-brand-500/10 px-3.5 py-1.5 text-sm font-semibold text-brand-300">Tous les métiers →</a></div>
+            <a href="#generateur" class="btn-brand reveal mt-9 inline-flex">Voir le site de mon métier →</a>
+        </div>
+        <div class="reveal grid grid-cols-2 gap-4 sm:gap-7">
+            <figure class="film">
+                <div class="film-frame">
+                    <video data-film="resto" src="/showcase/joow-resto.mp4" poster="/showcase/joow-resto.jpg" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 h-full w-full object-cover"></video>
+                    <button type="button" class="film-sound" data-film-sound="resto" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span class="hidden sm:inline">Son</span></button>
+                </div>
+                <figcaption class="mt-4"><p class="font-display text-lg font-bold text-white">Restaurant</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Réservation de table · Confirmation en 1 clic · Avis Google</p></figcaption>
+            </figure>
+            <figure class="film sm:mt-16">
+                <div class="film-frame">
+                    <video data-film="chambres" src="/showcase/joow-chambres.mp4" poster="/showcase/joow-chambres.jpg" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 h-full w-full object-cover"></video>
+                    <button type="button" class="film-sound" data-film-sound="chambres" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span class="hidden sm:inline">Son</span></button>
+                </div>
+                <figcaption class="mt-4"><p class="font-display text-lg font-bold text-white">Chambres d'hôtes</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Calendrier des chambres · Réservation en direct · Sync Airbnb / Booking</p></figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
 
 {{-- ═══ Modules (bento) ═══ --}}
 <section class="relative overflow-hidden py-24">
     <div class="aurora opacity-50"></div>
     <div class="relative mx-auto max-w-7xl px-5">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Modules inclus</p>
-            <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Un site qui travaille pour vous, même quand vous dormez</h2>
+            <p class="reveal eyebrow"><span>03</span>Modules inclus</p>
+            <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Un site qui travaille pour vous, même quand vous dormez</h2>
             <p class="reveal mt-4 text-lg text-slate-400">Réservation, devis, assistant IA, chatbot, avis Google, nom de domaine. Tout est inclus, tout s'active en un clic.</p>
         </div>
         <div class="stagger mt-14 grid gap-4 md:grid-cols-6">
@@ -67,10 +98,11 @@
 </section>
 
 {{-- ═══ Exemples ═══ --}}
+<div class="slab">
 <section class="mx-auto max-w-7xl px-5 py-24">
     <div class="mx-auto max-w-2xl text-center">
-        <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Exemples</p>
-        <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Des sites qui donnent envie de cliquer</h2>
+        <p class="reveal eyebrow"><span>04</span>Exemples</p>
+        <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Des sites qui donnent envie de cliquer</h2>
         <p class="reveal mt-4 text-lg text-slate-400">Chaque métier a son modèle : typographie, couleurs, sections et modules pensés pour ce que cherchent ses clients.</p>
     </div>
     <div class="stagger mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -80,12 +112,13 @@
     </div>
     <p class="mt-8 text-center"><a href="{{ route('marketing.examples') }}" class="font-semibold text-brand-400 hover:text-white">Voir tous les exemples →</a></p>
 </section>
+</div>
 
 {{-- ═══ Studio ═══ --}}
 <section class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2">
     <div>
-        <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Le Studio</p>
-        <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Modifiez tout en 2 clics.<br>Ou demandez à l'IA.</h2>
+        <p class="reveal eyebrow"><span>05</span>Le Studio</p>
+        <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Modifiez tout en 2 clics.<br>Ou demandez à l'IA.</h2>
         <p class="reveal mt-4 text-lg text-slate-400">Cliquez un texte, il s'édite. Cliquez une photo, vous la remplacez. Et pour le reste : « ajoute une page Tarifs », « rends le ton plus chaleureux », l'assistant le fait, et vous pouvez annuler.</p>
         <ul class="stagger mt-6 space-y-3">
             @foreach(['Édition directe sur la page, sur mobile comme sur ordinateur', 'Pages supplémentaires en une phrase : tarifs, réalisations, équipe', 'Modules activés en un clic : réservation, devis, chatbot, avis', 'Chaque modification annulable, aperçu identique au site publié'] as $b)<li class="reveal flex items-start gap-3 text-slate-300"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-xs text-emerald-300">✓</span>{{ $b }}</li>@endforeach
@@ -106,8 +139,8 @@
             <input type="range" min="5" max="95" value="50" aria-label="Comparer avant et après">
         </div>
         <div>
-            <p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Vous avez déjà un site ?</p>
-            <h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Collez son adresse. On garde le fond, on refait la forme.</h2>
+            <p class="reveal eyebrow"><span>06</span>Vous avez déjà un site ?</p>
+            <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Collez son adresse. On garde le fond, on refait la forme.</h2>
             <p class="reveal mt-4 text-lg text-slate-400">L'IA lit vos pages, conserve vos textes, vos prix, vos photos et votre logo, retrouve votre fiche Google pour y ajouter vos avis, et reconstruit un site moderne avec ses sous-pages. Vous comparez avant / après, puis vous décidez.</p>
             <a href="{{ route('marketing.feature', 'refonte') }}" class="reveal mt-7 inline-flex font-semibold text-brand-400 hover:text-white">Comment fonctionne la refonte →</a>
         </div>
@@ -115,8 +148,9 @@
 </section>
 
 {{-- ═══ Comparatif ═══ --}}
+<div class="slab slab-white">
 <section class="mx-auto max-w-5xl px-5 py-24">
-    <div class="mx-auto max-w-2xl text-center"><p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Comparez</p><h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Le résultat d'une agence. Sans le prix, sans l'attente.</h2></div>
+    <div class="mx-auto max-w-2xl text-center"><p class="reveal eyebrow"><span>07</span>Comparez</p><h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Le résultat d'une agence. Sans le prix, sans l'attente.</h2></div>
     <div class="reveal mt-12 overflow-hidden rounded-3xl border border-white/10">
         <table class="w-full text-sm">
             <thead class="bg-white/5 text-left text-xs uppercase tracking-wider text-slate-400"><tr><th class="px-5 py-4"></th><th class="px-5 py-4 text-white">Joow</th><th class="px-5 py-4">Agence</th><th class="px-5 py-4">Éditeur en ligne</th></tr></thead>
@@ -128,11 +162,12 @@
         </table>
     </div>
 </section>
+</div>
 
 {{-- ═══ Témoignages (vrais clients uniquement) ═══ --}}
 @if(!empty($testimonials))
 <section class="mx-auto max-w-6xl px-5 py-20">
-    <h2 class="reveal text-center font-display text-3xl font-bold text-white sm:text-5xl">Ils ont créé leur site en moins de 2 minutes</h2>
+    <h2 class="reveal text-center font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Ils ont créé leur site en moins de 2 minutes</h2>
     <div class="stagger mt-12 grid gap-5 md:grid-cols-3">
         @foreach($testimonials as $t)<figure class="reveal glass rounded-3xl p-6"><p class="text-amber-400">★★★★★</p><blockquote class="mt-3 text-slate-200">« {{ $t['q'] }} »</blockquote><figcaption class="mt-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-full bg-brand-gradient font-bold text-white">{{ mb_substr($t['a'], 0, 1) }}</span><span><span class="block font-semibold text-white">{{ $t['a'] }}</span><span class="block text-xs text-slate-500">{{ $t['r'] }}</span></span></figcaption></figure>@endforeach
     </div>
@@ -140,24 +175,28 @@
 @endif
 
 {{-- ═══ Tarifs ═══ --}}
+<div class="slab">
 <section class="mx-auto max-w-5xl px-5 py-20">
-    <div class="mx-auto max-w-2xl text-center"><p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Tarifs</p><h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Deux formules, tous les modules inclus</h2><p class="reveal mt-4 text-lg text-slate-400">Création et aperçu gratuits, sans carte bancaire. Vous ne payez que pour mettre en ligne.</p></div>
+    <div class="mx-auto max-w-2xl text-center"><p class="reveal eyebrow"><span>08</span>Tarifs</p><h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Deux formules, tous les modules inclus</h2><p class="reveal mt-4 text-lg text-slate-400">Création et aperçu gratuits, sans carte bancaire. Vous ne payez que pour mettre en ligne.</p></div>
     @include('marketing.partials.pricing', ['pricing' => $pricing])
 </section>
+</div>
 
 {{-- ═══ FAQ ═══ --}}
 <section class="mx-auto max-w-3xl px-5 py-20">
-    <h2 class="reveal text-center font-display text-3xl font-bold text-white sm:text-5xl">Questions fréquentes</h2>
+    <h2 class="reveal text-center font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Questions fréquentes</h2>
     <div class="mt-10 space-y-3">@foreach($faq as $f)<details class="reveal glass group rounded-2xl p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white"><span>{{ $f['q'] }}</span><span class="text-slate-500 transition group-open:rotate-45">+</span></summary><p class="mt-3 text-slate-400">{{ $f['a'] }}</p></details>@endforeach</div>
     <p class="mt-6 text-center"><a href="{{ route('marketing.faq') }}" class="font-semibold text-brand-400 hover:text-white">Toutes les questions →</a></p>
 </section>
 
 {{-- ═══ Blog ═══ --}}
 @if(count($posts))
+<div class="slab slab-white">
 <section class="mx-auto max-w-7xl px-5 py-20">
-    <div class="flex items-end justify-between gap-4"><div><p class="reveal text-xs font-bold uppercase tracking-[0.3em] text-brand-400">Conseils</p><h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-4xl">Être trouvé, inspirer confiance, être choisi</h2></div><a href="{{ route('marketing.blog') }}" class="hidden font-semibold text-brand-400 hover:text-white sm:inline">Tout le blog →</a></div>
+    <div class="flex items-end justify-between gap-4"><div><p class="reveal eyebrow"><span>09</span>Conseils</p><h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-4xl">Être trouvé, inspirer confiance, être choisi</h2></div><a href="{{ route('marketing.blog') }}" class="hidden font-semibold text-brand-400 hover:text-white sm:inline">Tout le blog →</a></div>
     <div class="stagger mt-10 grid gap-5 md:grid-cols-3">@foreach($posts as $p)@include('marketing.partials.post-card', ['p' => $p])@endforeach</div>
 </section>
+</div>
 @endif
 
 @include('marketing.partials.cta')

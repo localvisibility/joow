@@ -88,3 +88,10 @@ if (pixelId || gtmId) {
     }
     try { fire(JSON.parse(document.documentElement.dataset.track || '[]')); } catch {}
 }
+
+/* ── Films métiers : un seul film avec le son à la fois ── */
+$$('[data-film-sound]').forEach((btn) => btn.addEventListener('click', () => {
+    const key = btn.dataset.filmSound; const turnOn = btn.dataset.on !== '1';
+    $$('video[data-film]').forEach((v) => { const on = turnOn && v.dataset.film === key; v.muted = !on; if (on) { v.currentTime = 0; v.play().catch(() => {}); } });
+    $$('[data-film-sound]').forEach((b) => { const on = turnOn && b === btn; b.dataset.on = on ? '1' : '0'; b.querySelector('i').className = on ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'; const t = b.querySelector('span'); if (t) t.textContent = on ? 'Son activé' : 'Son'; b.setAttribute('aria-label', on ? 'Couper le son' : 'Activer le son'); });
+}));

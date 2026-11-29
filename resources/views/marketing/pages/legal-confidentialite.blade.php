@@ -2,6 +2,7 @@
 @php $mail = config('mail.from.address', 'contact@joow.fr'); @endphp
 @section('content')
 @include('marketing.partials.page-head', ['kicker' => 'Légal', 'heading' => 'Politique de confidentialité', 'lead' => 'Quelles données nous traitons, pourquoi, combien de temps, avec qui, et comment exercer vos droits. Rédigée pour être lue, pas seulement affichée.'])
+<div class="slab slab-white slab-page">
 <section class="mx-auto max-w-3xl px-5 prose-joow">
     <h2>1. Responsable du traitement</h2>
     <p><strong>GMD COM</strong>, SASU au capital de 1 800 €, 70 rue Damrémont, 75018 Paris, RCS Paris 882 334 733, éditrice du service Joow, est responsable des traitements décrits dans cette politique. Contact pour toute question relative à vos données : <a href="mailto:{{ $mail }}">{{ $mail }}</a>.</p>
@@ -79,4 +80,5 @@
     <p>Nous pouvons faire évoluer cette politique pour refléter des changements du service ou de la réglementation. La date ci-dessous fait foi ; en cas de changement substantiel, les titulaires de compte sont prévenus par email.</p>
     <p><em>Dernière mise à jour : 27 octobre 2026.</em></p>
 </section>
+</div>
 @endsection
