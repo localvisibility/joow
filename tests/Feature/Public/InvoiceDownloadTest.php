@@ -6,8 +6,11 @@ use App\Models\Invoice;
 use App\Models\User;
 use App\Services\Billing;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Tests\TestCase;
 
+/** Processus séparés : le moteur PDF (dompdf) charge des polices lourdes en mémoire. */
+#[RunTestsInSeparateProcesses]
 class InvoiceDownloadTest extends TestCase
 {
     use RefreshDatabase;
