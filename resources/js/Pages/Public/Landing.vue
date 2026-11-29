@@ -339,6 +339,7 @@ onUnmounted(() => {
                         <button @click="goTo('exemples')" class="rounded-lg px-3 py-2 transition hover:text-white">Exemples</button>
                         <button @click="goTo('modules')" class="rounded-lg px-3 py-2 transition hover:text-white">Modules</button>
                         <button @click="goTo('studio')" class="rounded-lg px-3 py-2 transition hover:text-white">Studio</button>
+                        <button @click="goTo('seo')" class="rounded-lg px-3 py-2 transition hover:text-white">Référencement</button>
                         <button @click="goTo('tarifs')" class="rounded-lg px-3 py-2 transition hover:text-white">Tarifs</button>
                         <button @click="goTo('faq')" class="rounded-lg px-3 py-2 transition hover:text-white">FAQ</button>
                     </nav>
@@ -566,10 +567,46 @@ onUnmounted(() => {
                 </div>
             </section>
 
+            <!-- ═══ SEO & GEO ═══ -->
+            <div class="slab slab-white">
+            <section id="seo" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:py-32">
+                <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+                    <div class="min-w-0">
+                        <p class="reveal eyebrow"><span>03</span>Référencement · SEO &amp; GEO</p>
+                        <h2 class="reveal mt-4 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Trouvé sur Google.<br>Cité par les IA.</h2>
+                        <p class="reveal mt-5 max-w-xl text-lg text-slate-400">Chaque site Joow est optimisé pour le référencement naturel (SEO) et pour les moteurs de réponse IA comme ChatGPT, Gemini ou Perplexity (GEO). Et un module dédié vous aide à faire grandir votre trafic, mois après mois.</p>
+                        <div class="mt-9 grid gap-6 sm:grid-cols-2">
+                        <div class="reveal flex min-w-0 gap-4"><span class="ico-tile shrink-0"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v5H4zM14 15h6v5h-6zM4 15h6v5H4zM7 9v3h10v3M12 12V9"/></svg></span><div class="min-w-0"><h3 class="font-display text-lg font-bold text-white">Fondations techniques incluses</h3><p class="mt-1 text-sm text-slate-400">Plan du site, robots.txt, adresse canonique, chargement rapide et affichage mobile : tout est réglé dès la création.</p></div></div>
+                        <div class="reveal flex min-w-0 gap-4"><span class="ico-tile shrink-0"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M7 8h10a3 3 0 013 3v6a3 3 0 01-3 3H7a3 3 0 01-3-3v-6a3 3 0 013-3zM9 13h.01M15 13h.01M9 17h6"/></svg></span><div class="min-w-0"><h3 class="font-display text-lg font-bold text-white">Compris par Google et par les IA</h3><p class="mt-1 text-sm text-slate-400">Données structurées Schema.org : nom, adresse, horaires, téléphone et activité sont lisibles par les moteurs de recherche et les assistants IA (GEO).</p></div></div>
+                        <div class="reveal flex min-w-0 gap-4"><span class="ico-tile shrink-0"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 10V8M11 6h2M17 6h2M5 21l10-10M18 13l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span><div class="min-w-0"><h3 class="font-display text-lg font-bold text-white">Optimisé par l'IA, page par page</h3><p class="mt-1 text-sm text-slate-400">Titres et descriptions rédigés pour chaque page, textes alternatifs des images, expressions clés locales suggérées.</p></div></div>
+                        <div class="reveal flex min-w-0 gap-4"><span class="ico-tile shrink-0"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span><div class="min-w-0"><h3 class="font-display text-lg font-bold text-white">Un module dédié pour gagner du trafic</h3><p class="mt-1 text-sm text-slate-400">Un score sur 100, les actions à mener en priorité et l'aperçu de votre site dans Google : vous savez quoi faire pour être trouvé.</p></div></div>
+                        </div>
+                        <button @click="scrollToSearch" class="btn-brand reveal mt-10">Créer mon site optimisé →</button>
+                    </div>
+                    <div class="reveal relative min-w-0">
+                    <div class="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
+                        <div class="flex items-center gap-5">
+                            <div class="seo-ring" style="--p:92"><span class="font-display text-3xl font-bold text-white">92</span><span class="text-[10px] text-slate-500">/ 100</span></div>
+                            <div><p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-400">Score de référencement</p><p class="mt-1 font-display text-xl font-bold text-white">Très bonne base</p><p class="text-xs text-slate-500">Exemple de site Joow</p></div>
+                        </div>
+                        <ul class="mt-6 space-y-2.5 text-sm text-slate-300"><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Données structurées (Schema.org)</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Plan du site & robots.txt</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Titres et descriptions optimisés</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Images décrites pour Google</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Avis & horaires Google intégrés</li></ul>
+                        <div class="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Aperçu dans Google</p>
+                            <p class="mt-2 truncate text-xs text-slate-400">maison-celeste.fr</p>
+                            <p class="truncate text-base font-semibold text-brand-300">Maison Céleste · Chambres d'hôtes à Uzès avec piscine</p>
+                            <p class="line-clamp-2 text-xs text-slate-400">Trois chambres de charme dans un mas en pierre, petit-déjeuner maison et piscine au milieu des oliviers, à 5 min d'Uzès. Réservez en ligne.</p>
+                        </div>
+                    </div>
+                    
+                </div>
+                </div>
+            </section>
+            </div>
+
             <!-- ═══ VITRINE ═══ -->
             <section id="exemples" class="relative scroll-mt-20 py-20">
                 <div class="mx-auto mb-10 max-w-7xl px-5 text-center">
-                    <p class="reveal eyebrow"><span>03</span>La vitrine Joow</p>
+                    <p class="reveal eyebrow"><span>04</span>La vitrine Joow</p>
                     <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Des sites qui donnent <em class="serif text-brand-300">envie de cliquer</em></h2>
                     <p class="reveal mx-auto mt-4 max-w-xl text-lg text-slate-400">Chaque métier a sa propre identité : typographie, palette, animations, sections. Survolez pour faire défiler.</p>
                 </div>
@@ -640,7 +677,7 @@ onUnmounted(() => {
             <!-- ═══ MODULES ═══ -->
             <section id="modules" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:py-32">
                 <div class="mb-12 text-center">
-                    <p class="reveal eyebrow"><span>04</span>Modules inclus</p>
+                    <p class="reveal eyebrow"><span>05</span>Modules inclus</p>
                     <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Un site qui travaille pour vous,<br class="hidden sm:block"> <em class="serif text-brand-300">même quand vous dormez</em></h2>
                     <p class="reveal mx-auto mt-4 max-w-2xl text-lg text-slate-400">Réservations, paiements, assistant IA, WhatsApp, avis… Les modules s'activent en un clic depuis votre espace : essayez-les ci-dessous. Les demandes arrivent dans votre boîte de réception Joow, par email et par SMS.</p>
                 </div>
@@ -752,7 +789,7 @@ onUnmounted(() => {
             <section id="studio" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24">
                 <div class="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
                     <div>
-                        <p class="reveal eyebrow"><span>05</span>Le Studio</p>
+                        <p class="reveal eyebrow"><span>06</span>Le Studio</p>
                         <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Modifiez tout en 2 clics.<br><em class="serif text-brand-300">Ou demandez à l'IA.</em></h2>
                         <p class="reveal mt-4 max-w-lg text-lg text-slate-400">Cliquez un texte, il devient modifiable. Cliquez une photo, remplacez-la. Réordonnez les sections, changez les couleurs, construisez votre formulaire. Et pour le reste, un mot à l'assistant.</p>
                         <div class="reveal mt-6 flex flex-wrap gap-2">
@@ -781,7 +818,7 @@ onUnmounted(() => {
             <!-- ═══ COMPARATIF ═══ -->
             <section class="mx-auto max-w-5xl px-5 py-24 sm:py-28">
                 <div class="mb-12 text-center">
-                    <p class="reveal eyebrow"><span>06</span>Pourquoi Joow</p>
+                    <p class="reveal eyebrow"><span>07</span>Pourquoi Joow</p>
                     <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Le résultat d'une agence.<br class="hidden sm:block"> <em class="serif text-brand-300">Sans le prix, sans l'attente.</em></h2>
                 </div>
                 <div class="reveal glass overflow-hidden rounded-3xl">
@@ -812,7 +849,7 @@ onUnmounted(() => {
             <!-- ═══ AVANT / APRÈS (interactif) ═══ -->
             <section class="mx-auto max-w-6xl px-5 py-20">
                 <div class="mb-10 text-center">
-                    <p class="reveal eyebrow"><span>07</span>Avant · après</p>
+                    <p class="reveal eyebrow"><span>08</span>Avant · après</p>
                     <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Votre fiche Google,<br class="hidden sm:block"> <em class="serif text-brand-300">transformée en vrai site.</em></h2>
                     <p class="reveal mx-auto mt-4 max-w-2xl text-lg text-slate-400">Faites glisser le curseur : à gauche ce que vos clients voient aujourd'hui, à droite ce que Joow en fait.</p>
                 </div>
@@ -854,7 +891,7 @@ onUnmounted(() => {
                     <div class="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-brand-600/20 blur-3xl"></div>
                     <div class="relative grid items-center gap-10 lg:grid-cols-2">
                         <div>
-                            <p class="eyebrow"><span>08</span>Simulateur</p>
+                            <p class="eyebrow"><span>09</span>Simulateur</p>
                             <h2 class="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">Combien peut vous <em class="serif text-brand-300">rapporter</em> votre site ?</h2>
                             <p class="mt-3 text-slate-400">Indiquez vos propres chiffres. Un site qui reçoit des demandes en ligne travaille aussi la nuit et le dimanche.</p>
                             <label class="mt-7 block text-sm text-slate-300">Nouveaux clients par mois grâce au site : <b class="text-white">{{ roi.leads }}</b>

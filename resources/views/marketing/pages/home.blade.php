@@ -129,6 +129,43 @@
     <div class="reveal tilt browser"><div class="browser-bar"><i class="bg-rose-400/70"></i><i class="bg-amber-400/70"></i><i class="bg-emerald-400/70"></i><span class="ml-2 rounded-md bg-white/5 px-2 py-0.5 text-[11px] text-slate-400">app.joow.fr · Studio</span></div><img src="/showcase/studio.webp" alt="Le Studio Joow : édition directe du site" class="w-full" width="1280" height="800" loading="lazy"></div>
 </section>
 
+{{-- ═══ Référencement : SEO & GEO ═══ --}}
+<div class="slab slab-white">
+<section id="seo" class="mx-auto max-w-7xl scroll-mt-28 px-5 py-24 sm:py-32">
+                <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+                    <div class="min-w-0">
+                        <p class="reveal eyebrow"><span>06</span>Référencement · SEO &amp; GEO</p>
+                        <h2 class="reveal mt-4 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Trouvé sur Google.<br>Cité par les IA.</h2>
+                        <p class="reveal mt-5 max-w-xl text-lg text-slate-400">Chaque site Joow est optimisé pour le référencement naturel (SEO) et pour les moteurs de réponse IA comme ChatGPT, Gemini ou Perplexity (GEO). Et un module dédié vous aide à faire grandir votre trafic, mois après mois.</p>
+                        <div class="mt-9 grid gap-6 sm:grid-cols-2">
+                        <div class="reveal flex min-w-0 gap-4"><span class="ico-tile shrink-0"><i class="fa-solid fa-sitemap"></i></span><div class="min-w-0"><h3 class="font-display text-lg font-bold text-white">Fondations techniques incluses</h3><p class="mt-1 text-sm text-slate-400">Plan du site, robots.txt, adresse canonique, chargement rapide et affichage mobile : tout est réglé dès la création.</p></div></div>
+                        <div class="reveal flex min-w-0 gap-4"><span class="ico-tile shrink-0"><i class="fa-solid fa-robot"></i></span><div class="min-w-0"><h3 class="font-display text-lg font-bold text-white">Compris par Google et par les IA</h3><p class="mt-1 text-sm text-slate-400">Données structurées Schema.org : nom, adresse, horaires, téléphone et activité sont lisibles par les moteurs de recherche et les assistants IA (GEO).</p></div></div>
+                        <div class="reveal flex min-w-0 gap-4"><span class="ico-tile shrink-0"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div class="min-w-0"><h3 class="font-display text-lg font-bold text-white">Optimisé par l'IA, page par page</h3><p class="mt-1 text-sm text-slate-400">Titres et descriptions rédigés pour chaque page, textes alternatifs des images, expressions clés locales suggérées.</p></div></div>
+                        <div class="reveal flex min-w-0 gap-4"><span class="ico-tile shrink-0"><i class="fa-solid fa-chart-line"></i></span><div class="min-w-0"><h3 class="font-display text-lg font-bold text-white">Un module dédié pour gagner du trafic</h3><p class="mt-1 text-sm text-slate-400">Un score sur 100, les actions à mener en priorité et l'aperçu de votre site dans Google : vous savez quoi faire pour être trouvé.</p></div></div>
+                        </div>
+                        <a href="#generateur" class="btn-brand reveal mt-10 inline-flex">Créer mon site optimisé →</a>
+                    </div>
+                    <div class="reveal relative min-w-0">
+                    <div class="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
+                        <div class="flex items-center gap-5">
+                            <div class="seo-ring" style="--p:92"><span class="font-display text-3xl font-bold text-white">92</span><span class="text-[10px] text-slate-500">/ 100</span></div>
+                            <div><p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-400">Score de référencement</p><p class="mt-1 font-display text-xl font-bold text-white">Très bonne base</p><p class="text-xs text-slate-500">Exemple de site Joow</p></div>
+                        </div>
+                        <ul class="mt-6 space-y-2.5 text-sm text-slate-300"><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Données structurées (Schema.org)</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Plan du site & robots.txt</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Titres et descriptions optimisés</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Images décrites pour Google</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Avis & horaires Google intégrés</li></ul>
+                        <div class="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Aperçu dans Google</p>
+                            <p class="mt-2 truncate text-xs text-slate-400">maison-celeste.fr</p>
+                            <p class="truncate text-base font-semibold text-brand-300">Maison Céleste · Chambres d'hôtes à Uzès avec piscine</p>
+                            <p class="line-clamp-2 text-xs text-slate-400">Trois chambres de charme dans un mas en pierre, petit-déjeuner maison et piscine au milieu des oliviers, à 5 min d'Uzès. Réservez en ligne.</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('marketing.feature', 'seo-local') }}" class="mt-4 inline-flex text-sm font-semibold text-brand-400 hover:text-brand-300">Tout sur le référencement local →</a>
+                </div>
+                </div>
+</section>
+</div>
+
+
 {{-- ═══ Refonte ═══ --}}
 <section class="relative overflow-hidden py-24">
     <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2">
@@ -140,7 +177,7 @@
             <input type="range" min="5" max="95" value="50" aria-label="Comparer avant et après">
         </div>
         <div>
-            <p class="reveal eyebrow"><span>06</span>Vous avez déjà un site ?</p>
+            <p class="reveal eyebrow"><span>07</span>Vous avez déjà un site ?</p>
             <h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Collez son adresse. On garde le fond, on refait la forme.</h2>
             <p class="reveal mt-4 text-lg text-slate-400">L'IA lit vos pages, conserve vos textes, vos prix, vos photos et votre logo, retrouve votre fiche Google pour y ajouter vos avis, et reconstruit un site moderne avec ses sous-pages. Vous comparez avant / après, puis vous décidez.</p>
             <a href="{{ route('marketing.feature', 'refonte') }}" class="reveal mt-7 inline-flex font-semibold text-brand-400 hover:text-white">Comment fonctionne la refonte →</a>
@@ -151,7 +188,7 @@
 {{-- ═══ Comparatif ═══ --}}
 <div class="slab slab-white">
 <section class="mx-auto max-w-5xl px-5 py-24">
-    <div class="mx-auto max-w-2xl text-center"><p class="reveal eyebrow"><span>07</span>Comparez</p><h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Le résultat d'une agence. Sans le prix, sans l'attente.</h2></div>
+    <div class="mx-auto max-w-2xl text-center"><p class="reveal eyebrow"><span>08</span>Comparez</p><h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Le résultat d'une agence. Sans le prix, sans l'attente.</h2></div>
     <div class="reveal mt-12 overflow-hidden rounded-3xl border border-white/10">
         <table class="w-full text-sm">
             <thead class="bg-white/5 text-left text-xs uppercase tracking-wider text-slate-400"><tr><th class="px-5 py-4"></th><th class="px-5 py-4 text-white">Joow</th><th class="px-5 py-4">Agence</th><th class="px-5 py-4">Éditeur en ligne</th></tr></thead>
@@ -178,7 +215,7 @@
 {{-- ═══ Tarifs ═══ --}}
 <div class="slab">
 <section class="mx-auto max-w-5xl px-5 py-20">
-    <div class="mx-auto max-w-2xl text-center"><p class="reveal eyebrow"><span>08</span>Tarifs</p><h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Deux formules, tous les modules inclus</h2><p class="reveal mt-4 text-lg text-slate-400">Création et aperçu gratuits, sans carte bancaire. Vous ne payez que pour mettre en ligne.</p></div>
+    <div class="mx-auto max-w-2xl text-center"><p class="reveal eyebrow"><span>09</span>Tarifs</p><h2 class="reveal mt-3 font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[4.1rem]">Deux formules, tous les modules inclus</h2><p class="reveal mt-4 text-lg text-slate-400">Création et aperçu gratuits, sans carte bancaire. Vous ne payez que pour mettre en ligne.</p></div>
     @include('marketing.partials.pricing', ['pricing' => $pricing])
 </section>
 </div>
@@ -194,7 +231,7 @@
 @if(count($posts))
 <div class="slab slab-white">
 <section class="mx-auto max-w-7xl px-5 py-20">
-    <div class="flex items-end justify-between gap-4"><div><p class="reveal eyebrow"><span>09</span>Conseils</p><h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-4xl">Être trouvé, inspirer confiance, être choisi</h2></div><a href="{{ route('marketing.blog') }}" class="hidden font-semibold text-brand-400 hover:text-white sm:inline">Tout le blog →</a></div>
+    <div class="flex items-end justify-between gap-4"><div><p class="reveal eyebrow"><span>10</span>Conseils</p><h2 class="reveal mt-3 font-display text-3xl font-bold text-white sm:text-4xl">Être trouvé, inspirer confiance, être choisi</h2></div><a href="{{ route('marketing.blog') }}" class="hidden font-semibold text-brand-400 hover:text-white sm:inline">Tout le blog →</a></div>
     <div class="stagger mt-10 grid gap-5 md:grid-cols-3">@foreach($posts as $p)@include('marketing.partials.post-card', ['p' => $p])@endforeach</div>
 </section>
 </div>
