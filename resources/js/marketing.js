@@ -1,6 +1,7 @@
 /* Site vitrine joow.fr : générateur embarqué, animations, consentement + pixel, menus. */
 import '../css/app.css';
 import { consent, choose, initPixel, initGtm, track, fire } from './tracking';
+import { initMotion } from './motion';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -95,3 +96,5 @@ $$('[data-film-sound]').forEach((btn) => btn.addEventListener('click', () => {
     $$('video[data-film]').forEach((v) => { const on = turnOn && v.dataset.film === key; v.muted = !on; if (on) { v.currentTime = 0; v.play().catch(() => {}); } });
     $$('[data-film-sound]').forEach((b) => { const on = turnOn && b === btn; b.dataset.on = on ? '1' : '0'; b.querySelector('i').className = on ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'; const t = b.querySelector('span'); if (t) t.textContent = on ? 'Son activé' : 'Son'; b.setAttribute('aria-label', on ? 'Couper le son' : 'Activer le son'); });
 }));
+
+initMotion(document);

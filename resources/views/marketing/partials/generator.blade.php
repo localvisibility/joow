@@ -2,13 +2,13 @@
 @php $compact = $compact ?? false; @endphp
 <div data-generator class="mx-auto w-full max-w-xl {{ $compact ? '' : 'text-left' }}">
     <div class="mb-3 flex flex-wrap items-center gap-1.5 {{ $compact ? 'justify-center' : 'justify-center lg:justify-start' }}" role="tablist">
-        <button type="button" data-mode="google" class="gen-mode is-active">📍 J'ai une fiche Google <span class="ml-1 hidden text-[10px] font-bold uppercase tracking-wider text-emerald-300 sm:inline">· recommandé</span></button>
-        <button type="button" data-mode="site" class="gen-mode">🌐 J'ai déjà un site</button>
-        <button type="button" data-mode="none" class="gen-mode">✎ Ni l'un ni l'autre</button>
+        <button type="button" data-mode="google" class="gen-mode is-active"><i class="fa-solid fa-location-dot mr-1"></i> J'ai une fiche Google <span class="ml-1 hidden text-[10px] font-bold uppercase tracking-wider text-emerald-300 sm:inline">· recommandé</span></button>
+        <button type="button" data-mode="site" class="gen-mode"><i class="fa-solid fa-globe mr-1"></i> J'ai déjà un site</button>
+        <button type="button" data-mode="none" class="gen-mode"><i class="fa-solid fa-pen-to-square mr-1"></i> Ni l'un ni l'autre</button>
     </div>
     <form method="post" class="relative" autocomplete="off">
         <div class="search-shell relative">
-            <span class="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-slate-400">🔍</span>
+            <span class="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></span>
             <input name="q" type="text" class="field !rounded-2xl !border-white/20 !bg-white/[0.06] !py-4 pl-12 pr-4 text-base text-white" placeholder="Nom de votre établissement…" aria-label="Nom de votre établissement ou adresse de votre site">
             <div class="gen-results absolute z-20 mt-2 hidden w-full overflow-hidden rounded-2xl border border-white/10 bg-ink-800 text-left shadow-2xl"></div>
         </div>

@@ -51,7 +51,7 @@
 
 {{-- Consentement : affiché par le script uniquement si un pixel ou GTM est configuré et qu'aucun choix n'a été fait --}}
 <div id="consent" class="consent-card hidden" role="dialog" aria-label="Cookies et mesure d'audience">
-    <div class="flex items-start justify-between gap-4"><p class="font-display text-base font-bold text-white">🍪 Cookies &amp; mesure d'audience</p><button type="button" data-consent="none" class="shrink-0 text-xs text-slate-400 underline decoration-slate-600 underline-offset-4 hover:text-white">Continuer sans accepter</button></div>
+    <div class="flex items-start justify-between gap-4"><p class="font-display text-base font-bold text-white">Cookies &amp; mesure d'audience</p><button type="button" data-consent="none" class="shrink-0 text-xs text-slate-400 underline decoration-slate-600 underline-offset-4 hover:text-white">Continuer sans accepter</button></div>
     <p class="mt-2 text-[13px] leading-relaxed text-slate-300">Nous utilisons des cookies pour améliorer votre expérience et mesurer l'efficacité de nos campagnes. Rien n'est déposé sans votre accord. <button type="button" data-consent="custom" class="underline underline-offset-2 hover:text-white">Personnaliser</button></p>
     <div data-consent-panel class="mt-3 hidden space-y-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-[13px]">
         <label class="flex items-center justify-between gap-3"><span><span class="font-semibold text-white">Mesure d'audience</span><span class="block text-xs text-slate-400">Comprendre quelles pages sont utiles (Google Analytics).</span></span><input type="checkbox" name="analytics" checked class="h-5 w-5 rounded accent-brand-500"></label>

@@ -1,7 +1,8 @@
 <script setup>
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import BrandLogo from '@/Components/BrandLogo.vue';
+import { initMotion } from '@/motion';
 import { track } from '@/tracking';
 
 const props = defineProps({
@@ -169,6 +170,9 @@ const modules = [
 ];
 
 const icons = {
+    globe: 'M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.4 3.8-5.4 3.8-9S14.5 5.4 12 3m0 18c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3M3.5 9h17M3.5 15h17',
+    pen: 'M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4',
+    redo: 'M4 4v6h6M20 20v-6h-6M5.6 15a7 7 0 0011.8 2.4L20 14M4 10l2.6-3.4A7 7 0 0118.4 9',
     calendar: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
     bed: 'M3 7v11m0-4h18m0 4v-7a2 2 0 00-2-2h-6v5M7 10a2 2 0 100-4 2 2 0 000 4z',
     form: 'M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2zm2 0V2m6 2V2',
@@ -273,7 +277,9 @@ const onTilt = (e) => {
 };
 const offTilt = () => { tilt.value = ''; };
 
+let stopMotion = () => {};
 onMounted(() => {
+    nextTick(() => { stopMotion = initMotion(document.querySelector('#landing-root') || document); });
     const target = props.stats.sites || 0;
     if (target > 0) {
         const dur = 1400, start = performance.now();
@@ -291,6 +297,7 @@ onMounted(() => {
     genTimer = setInterval(() => { genStep.value = (genStep.value + 1) % (genSteps.length + 2); }, 1300);
 });
 onUnmounted(() => {
+    stopMotion();
     window.removeEventListener('pointermove', onPointer);
     window.removeEventListener('pointermove', onSpot);
     window.removeEventListener('scroll', onScroll);
@@ -301,7 +308,7 @@ onUnmounted(() => {
 <template>
     <Head title="Créez votre site pro en 90 secondes — Joow" />
 
-    <div class="min-h-screen overflow-x-clip bg-ink-950 text-slate-200">
+    <div id="landing-root" class="min-h-screen overflow-x-clip bg-ink-950 text-slate-200">
         <!-- Fond aurora -->
         <div class="pointer-events-none fixed inset-0 z-0">
             <div class="aurora aurora-1"></div>
@@ -331,6 +338,9 @@ onUnmounted(() => {
 
             <!-- ═══ HERO ═══ -->
             <div id="hero-wrap" class="relative">
+                <div class="hero-film" aria-hidden="true">
+                    <video src="/showcase/joow-hero.mp4" poster="/showcase/joow-hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+                </div>
                 <div class="pointer-events-none absolute inset-0" :style="glowStyle"></div>
                 <section id="start" class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-6 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
                     <div class="text-center lg:text-left">
@@ -348,9 +358,9 @@ onUnmounted(() => {
                         <form @submit.prevent="submit" class="reveal mx-auto mt-5 max-w-xl sm:mt-8 lg:mx-0">
                             <!-- Choix du point de départ : la fiche Google d'abord, le site existant ensuite, le questionnaire sinon -->
                             <div v-show="!selected" class="mb-3 flex flex-wrap items-center justify-center gap-1.5 lg:justify-start" role="tablist" aria-label="Point de départ">
-                                <button type="button" role="tab" :aria-selected="mode==='google'" @click="setMode('google')" class="rounded-full border px-3 py-1.5 text-xs font-semibold transition" :class="mode==='google' ? 'border-brand-400 bg-brand-500/20 text-white' : 'border-white/10 text-slate-400 hover:border-white/30 hover:text-white'">📍 J'ai une fiche Google <span class="hidden sm:inline text-[10px] font-bold uppercase tracking-wider" :class="mode==='google' ? 'text-emerald-300' : 'text-slate-500'">· recommandé</span></button>
-                                <button type="button" role="tab" :aria-selected="mode==='site'" @click="setMode('site')" class="rounded-full border px-3 py-1.5 text-xs font-semibold transition" :class="mode==='site' ? 'border-brand-400 bg-brand-500/20 text-white' : 'border-white/10 text-slate-400 hover:border-white/30 hover:text-white'">🌐 J'ai déjà un site</button>
-                                <Link :href="intakeUrl" class="rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-400 transition hover:border-white/30 hover:text-white">✎ Ni l'un ni l'autre</Link>
+                                <button type="button" role="tab" :aria-selected="mode==='google'" @click="setMode('google')" class="rounded-full border px-3 py-1.5 text-xs font-semibold transition" :class="mode==='google' ? 'border-brand-400 bg-brand-500/20 text-white' : 'border-white/10 text-slate-400 hover:border-white/30 hover:text-white'"><svg class="h-3.5 w-3.5 inline-block -mt-0.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="icons.pin"/></svg>J'ai une fiche Google <span class="hidden sm:inline text-[10px] font-bold uppercase tracking-wider" :class="mode==='google' ? 'text-emerald-300' : 'text-slate-500'">· recommandé</span></button>
+                                <button type="button" role="tab" :aria-selected="mode==='site'" @click="setMode('site')" class="rounded-full border px-3 py-1.5 text-xs font-semibold transition" :class="mode==='site' ? 'border-brand-400 bg-brand-500/20 text-white' : 'border-white/10 text-slate-400 hover:border-white/30 hover:text-white'"><svg class="h-3.5 w-3.5 inline-block -mt-0.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="icons.globe"/></svg>J'ai déjà un site</button>
+                                <Link :href="intakeUrl" class="rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-400 transition hover:border-white/30 hover:text-white"><svg class="h-3.5 w-3.5 inline-block -mt-0.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="icons.pen"/></svg>Ni l'un ni l'autre</Link>
                             </div>
                             <label v-show="!selected" for="search-input" class="mb-2 flex items-center justify-center gap-2 text-sm font-semibold text-white lg:justify-start">
                                 <span class="grid h-6 w-6 place-items-center rounded-full bg-brand-gradient text-[11px] font-bold">1</span>
@@ -374,7 +384,7 @@ onUnmounted(() => {
                                     <p v-if="noResult" class="px-4 pt-3 text-xs text-slate-400">Aucune fiche Google ne correspond à « {{ q }} ». <button type="button" @click.stop="widen" :disabled="widening" class="font-semibold text-brand-300 hover:underline">{{ widening ? 'Recherche…' : 'Recherche élargie' }}</button></p>
                                     <!-- Dernière ligne : pas de fiche Google → questionnaire -->
                                     <Link :href="intakeUrl" class="flex w-full items-center gap-3 border-t border-white/[0.06] px-4 py-3 text-left transition hover:bg-white/5" :class="noResult ? 'bg-brand-500/10' : ''">
-                                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-gradient text-sm text-white">✎</span>
+                                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-gradient text-sm text-white"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="icons.pen"/></svg></span>
                                         <span class="min-w-0"><span class="block font-semibold text-white">Je n'ai pas de fiche Google</span><span class="block text-xs text-slate-400">Créer mon site en 5 questions · 1 minute</span></span>
                                         <span class="ml-auto shrink-0 text-slate-400">→</span>
                                     </Link>
@@ -383,7 +393,7 @@ onUnmounted(() => {
                             <p v-if="mode==='site' && !siteUrl && q.trim().length >= 4" class="mt-2 text-xs text-amber-200/80">Collez l'adresse complète de votre site, par exemple <span class="font-semibold">www.mon-site.fr</span>.</p>
                             <!-- URL collée : refonte du site existant -->
                             <div v-if="siteUrl" class="glass mt-3 rounded-2xl border-brand-500/30 p-4 text-left">
-                                <p class="flex items-center gap-2 text-sm font-semibold text-white"><span class="grid h-7 w-7 place-items-center rounded-lg bg-brand-gradient text-xs">↻</span> Refaire le site <span class="truncate text-brand-300">{{ siteHost }}</span></p>
+                                <p class="flex items-center gap-2 text-sm font-semibold text-white"><span class="grid h-7 w-7 place-items-center rounded-lg bg-brand-gradient text-xs"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="icons.redo"/></svg></span> Refaire le site <span class="truncate text-brand-300">{{ siteHost }}</span></p>
                                 <p class="mt-1.5 text-xs text-slate-400">L'IA lit vos pages, garde vos textes, prix et photos, retrouve votre fiche Google et reconstruit un site moderne. Vous comparez avant / après.</p>
                                 <input v-if="!emailOk" v-model="form.email" type="email" autocomplete="email" class="field mt-3" placeholder="Votre email, pour recevoir le nouveau site" />
                                 <button type="button" @click="startRedesign" :disabled="redesign.processing || !emailOk || !form.owner_ok" class="btn-brand mt-3 w-full !py-3 text-sm disabled:opacity-60">{{ redesign.processing ? 'Analyse…' : 'Analyser et refaire mon site →' }}</button>
@@ -524,7 +534,7 @@ onUnmounted(() => {
                         <button @click="scrollToSearch" class="btn-brand reveal mt-9">Voir le site de mon métier →</button>
                     </div>
                     <div class="reveal grid grid-cols-2 gap-4 sm:gap-7">
-                        <figure v-for="(f, i) in metierFilms" :key="f.key" class="film" :class="i === 1 ? 'sm:mt-16' : ''">
+                        <figure v-for="(f, i) in metierFilms" :key="f.key" class="film" :class="i === 1 ? 'sm:mt-16' : ''" :data-parallax="i === 1 ? 0.09 : 0.04">
                             <div class="film-frame">
                                 <video :data-film="f.key" :src="f.src" :poster="f.poster" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 h-full w-full object-cover"></video>
                                 <button type="button" @click="toggleSound(f.key)" class="film-sound" :aria-label="soundOn === f.key ? 'Couper le son' : 'Activer le son'">

@@ -1,7 +1,7 @@
 @extends('marketing.layout')
 @push('jsonld')<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => 'https://'.config('marketing.host').'/'], ['@type' => 'ListItem', 'position' => 2, 'name' => 'Fonctionnalités', 'item' => 'https://'.config('marketing.host').route('marketing.features', [], false)], ['@type' => 'ListItem', 'position' => 3, 'name' => $f['title']]]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>@endpush
 @section('content')
-@include('marketing.partials.page-head', ['crumbs' => [['Accueil', route('marketing.home')], ['Fonctionnalités', route('marketing.features')], [$f['title'], null]], 'kicker' => $f['icon'].' Fonctionnalité', 'heading' => e($f['title']), 'lead' => $f['tagline']])
+@include('marketing.partials.page-head', ['crumbs' => [['Accueil', route('marketing.home')], ['Fonctionnalités', route('marketing.features')], [$f['title'], null]], 'kicker' => 'Fonctionnalité', 'heading' => e($f['title']), 'lead' => $f['tagline']])
 <div class="slab slab-white slab-page">
 <section class="mx-auto grid max-w-6xl items-start gap-12 px-5 py-10 lg:grid-cols-[1fr_1.1fr]">
     <div>
@@ -13,7 +13,7 @@
 </section>
 <section class="mx-auto max-w-6xl px-5 py-12">
     <h2 class="font-display text-2xl font-bold text-white">Voir aussi</h2>
-    <div class="stagger mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">@foreach($others as $k => $o)<a href="{{ route('marketing.feature', $k) }}" class="reveal glass glass-hover rounded-2xl p-5"><span class="text-2xl">{{ $o['icon'] }}</span><p class="mt-3 font-semibold text-white">{{ $o['title'] }}</p></a>@endforeach</div>
+    <div class="stagger mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">@foreach($others as $k => $o)<a href="{{ route('marketing.feature', $k) }}" class="reveal glass glass-hover rounded-2xl p-5"><span class="ico-tile"><i class="fa-solid {{ $o['icon'] }}"></i></span><p class="mt-3 font-semibold text-white">{{ $o['title'] }}</p></a>@endforeach</div>
 </section>
 </div>
 @include('marketing.partials.cta')

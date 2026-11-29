@@ -8,6 +8,7 @@
 
 {{-- ═══ Hero ═══ --}}
 <section class="relative overflow-hidden pt-28 sm:pt-36">
+    <div class="hero-film" aria-hidden="true"><video src="/showcase/joow-hero.mp4" poster="/showcase/joow-hero.jpg" autoplay muted loop playsinline preload="auto"></video></div>
     <div class="aurora"></div><div class="grain"></div>
     <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pb-24">
         <div class="text-center lg:text-left">
@@ -43,8 +44,8 @@
         <p class="reveal mt-4 text-lg text-slate-400">Trois points de départ, un même résultat : un site complet, qui vous ressemble, prêt à encaisser des demandes.</p>
     </div>
     <div class="stagger mt-14 grid gap-5 md:grid-cols-3">
-        @foreach([['1', 'Vous le trouvez', 'Votre fiche Google, l\'adresse de votre site actuel, ou cinq questions si vous n\'avez ni l\'un ni l\'autre.', '🔎'], ['2', 'L\'IA construit', 'Métier détecté, textes rédigés à partir de vos avis, photos analysées une par une, couleurs de votre marque, modules activés.', '✨'], ['3', 'Vous ajustez, vous publiez', 'Un clic sur un texte ou une photo pour le changer. Un mot à l\'assistant pour le reste. En ligne quand c\'est parfait.', '🚀']] as [$n, $t, $d, $i])
-        <div class="reveal glass glass-hover rounded-3xl p-7"><div class="flex items-center justify-between"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-gradient text-xl">{{ $i }}</span><span class="font-display text-4xl font-bold text-white/10">{{ $n }}</span></div><h3 class="mt-5 font-display text-xl font-bold text-white">{{ $t }}</h3><p class="mt-2 text-slate-400">{{ $d }}</p></div>
+        @foreach([['1', 'Vous le trouvez', 'Votre fiche Google, l\'adresse de votre site actuel, ou cinq questions si vous n\'avez ni l\'un ni l\'autre.', 'fa-magnifying-glass'], ['2', 'L\'IA construit', 'Métier détecté, textes rédigés à partir de vos avis, photos analysées une par une, couleurs de votre marque, modules activés.', 'fa-wand-magic-sparkles'], ['3', 'Vous ajustez, vous publiez', 'Un clic sur un texte ou une photo pour le changer. Un mot à l\'assistant pour le reste. En ligne quand c\'est parfait.', 'fa-rocket']] as [$n, $t, $d, $i])
+        <div class="reveal glass glass-hover rounded-3xl p-7"><div class="flex items-center justify-between"><span class="ico-tile"><i class="fa-solid {{ $i }}"></i></span><span class="font-display text-4xl font-bold text-white/10">{{ $n }}</span></div><h3 class="mt-5 font-display text-xl font-bold text-white">{{ $t }}</h3><p class="mt-2 text-slate-400">{{ $d }}</p></div>
         @endforeach
     </div>
 </section>
@@ -61,14 +62,14 @@
             <a href="#generateur" class="btn-brand reveal mt-9 inline-flex">Voir le site de mon métier →</a>
         </div>
         <div class="reveal grid grid-cols-2 gap-4 sm:gap-7">
-            <figure class="film">
+            <figure class="film" data-parallax="0.04">
                 <div class="film-frame">
                     <video data-film="resto" src="/showcase/joow-resto.mp4" poster="/showcase/joow-resto.jpg" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 h-full w-full object-cover"></video>
                     <button type="button" class="film-sound" data-film-sound="resto" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span class="hidden sm:inline">Son</span></button>
                 </div>
                 <figcaption class="mt-4"><p class="font-display text-lg font-bold text-white">Restaurant</p><p class="mt-1 text-xs leading-relaxed text-slate-400">Réservation de table · Confirmation en 1 clic · Avis Google</p></figcaption>
             </figure>
-            <figure class="film sm:mt-16">
+            <figure class="film sm:mt-16" data-parallax="0.09">
                 <div class="film-frame">
                     <video data-film="chambres" src="/showcase/joow-chambres.mp4" poster="/showcase/joow-chambres.jpg" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 h-full w-full object-cover"></video>
                     <button type="button" class="film-sound" data-film-sound="chambres" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span class="hidden sm:inline">Son</span></button>
@@ -91,7 +92,7 @@
         <div class="stagger mt-14 grid gap-4 md:grid-cols-6">
             @php $bento = ['reservation' => 'md:col-span-3', 'devis' => 'md:col-span-3', 'assistant-ia' => 'md:col-span-2', 'chatbot' => 'md:col-span-2', 'avis-google' => 'md:col-span-2', 'domaine' => 'md:col-span-2', 'seo-local' => 'md:col-span-2', 'mobile' => 'md:col-span-2']; @endphp
             @foreach($bento as $k => $span)@php $f = $features[$k]; @endphp
-            <a href="{{ route('marketing.feature', $k) }}" class="reveal glass glass-hover group rounded-3xl p-6 {{ $span }}"><span class="text-2xl">{{ $f['icon'] }}</span><h3 class="mt-4 font-display text-lg font-bold text-white group-hover:text-brand-400">{{ $f['title'] }}</h3><p class="mt-2 text-sm text-slate-400">{{ $f['tagline'] }}</p><span class="mt-4 inline-block text-xs font-semibold text-slate-500 group-hover:text-white">En savoir plus →</span></a>
+            <a href="{{ route('marketing.feature', $k) }}" class="reveal glass glass-hover group rounded-3xl p-6 {{ $span }}"><span class="ico-tile"><i class="fa-solid {{ $f['icon'] }}"></i></span><h3 class="mt-4 font-display text-lg font-bold text-white group-hover:text-brand-400">{{ $f['title'] }}</h3><p class="mt-2 text-sm text-slate-400">{{ $f['tagline'] }}</p><span class="mt-4 inline-block text-xs font-semibold text-slate-500 group-hover:text-white">En savoir plus →</span></a>
             @endforeach
         </div>
     </div>
