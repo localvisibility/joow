@@ -6,7 +6,12 @@ const props = defineProps({
     invoices: { type: Array, default: () => [] },
     totalTtc: { type: Number, default: 0 },
     isAdmin: { type: Boolean, default: false },
+    periods: { type: Object, default: () => ({ years: [], months: [] }) },
 });
+import { ref } from 'vue';
+const period = ref('tout');
+const monthLabel = (m) => new Date(m + '-01T12:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+const exportUrl = () => route('invoices.export', { periode: period.value });
 
 const fmt = (n) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n || 0);
 const fmtDate = (d) => d ? new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
@@ -25,8 +30,8 @@ const statusLabel = (s) => ({ paid: 'Payée', pending: 'En attente', refunded: '
         <template #header>
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 class="font-display text-3xl font-bold tracking-tight text-white">Mes factures</h1>
-                    <p class="mt-1 text-sm text-slate-400">Historique de vos paiements et abonnements.</p>
+                    <h1 class="font-display text-3xl font-bold tracking-tight text-white">{{ isAdmin ? 'Factures clients' : 'Mes factures' }}</h1>
+                    <p class="mt-1 text-sm text-slate-400">{{ isAdmin ? 'Toutes les factures émises, à télécharger pour la comptabilité.' : 'Historique de vos paiements et abonnements.' }}</p>
                 </div>
                 <div class="glass rounded-2xl px-5 py-3 text-right">
                     <p class="text-xs text-slate-400">Total réglé</p>
@@ -34,6 +39,22 @@ const statusLabel = (s) => ({ paid: 'Payée', pending: 'En attente', refunded: '
                 </div>
             </div>
         </template>
+
+        <div v-if="invoices.length" class="glass mb-4 flex flex-wrap items-center gap-3 rounded-2xl p-4">
+            <div class="min-w-0 flex-1">
+                <p class="font-semibold text-white">Pour la comptabilité</p>
+                <p class="text-xs text-slate-400">Une archive ZIP avec chaque facture en PDF et le journal des ventes (CSV, s'ouvre dans Excel).</p>
+            </div>
+            <select v-model="period" class="field !w-auto !py-2 text-sm" aria-label="Période">
+                <option value="tout">Toutes les factures</option>
+                <option v-for="y in periods.years" :key="y" :value="y">Année {{ y }}</option>
+                <option v-for="m in periods.months" :key="m" :value="m">{{ monthLabel(m) }}</option>
+            </select>
+            <a :href="exportUrl()" class="btn-brand !py-2 text-sm">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+                Tout télécharger
+            </a>
+        </div>
 
         <div v-if="invoices.length" class="glass overflow-hidden rounded-2xl">
             <table class="w-full text-sm">
@@ -58,7 +79,10 @@ const statusLabel = (s) => ({ paid: 'Payée', pending: 'En attente', refunded: '
                         <td class="px-5 py-4 text-right font-semibold text-white">{{ fmt(i.amount_ttc) }}</td>
                         <td class="px-5 py-4 text-center"><span class="chip" :class="statusStyle(i.status)">{{ statusLabel(i.status) }}</span></td>
                         <td class="px-5 py-4 text-right">
-                            <a :href="route('invoices.show', i.id)" target="_blank" rel="noopener" class="text-sm font-semibold text-brand-400 hover:text-brand-300">PDF ↗</a>
+                            <div class="flex items-center justify-end gap-3 whitespace-nowrap">
+                                <a :href="route('invoices.show', i.id)" target="_blank" rel="noopener" class="text-xs text-slate-400 hover:text-white">Voir</a>
+                                <a :href="route('invoices.pdf', i.id)" class="inline-flex items-center gap-1 text-sm font-semibold text-brand-400 hover:text-brand-300" :title="'Télécharger ' + i.number + ' en PDF'"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>PDF</a>
+                            </div>
                         </td>
                     </tr>
                 </tbody>

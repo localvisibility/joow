@@ -187,7 +187,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Factures
     Route::get('/factures', [InvoicesController::class, 'index'])->name('invoices.index');
+    Route::get('/factures/export', [InvoicesController::class, 'export'])->name('invoices.export');
     Route::get('/factures/{invoice}', [InvoicesController::class, 'show'])->name('invoices.show');
+    Route::get('/factures/{invoice}/pdf', [InvoicesController::class, 'pdf'])->name('invoices.pdf');
 
 });
 

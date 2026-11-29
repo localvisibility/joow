@@ -415,7 +415,10 @@ const lastSeen = (r) => Object.values(r.activity || {}).map((a) => a.last).filte
 
         <!-- Factures -->
         <div v-else-if="tab === 'invoices'" class="mt-5">
-            <p class="mb-3 text-sm text-slate-400">Total HT des factures listées : <span class="font-semibold text-white">{{ eur(data.total_ht) }}</span></p>
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-sm text-slate-400">Total HT des factures listées : <span class="font-semibold text-white">{{ eur(data.total_ht) }}</span></p>
+                <a :href="route('invoices.index')" class="btn-brand !py-2 text-sm">Télécharger pour la comptabilité (ZIP, CSV) →</a>
+            </div>
             <div class="glass overflow-x-auto rounded-2xl">
                 <table class="w-full text-sm">
                     <thead class="border-b border-white/[0.06] text-left text-xs uppercase tracking-wide text-slate-500">
@@ -429,7 +432,7 @@ const lastSeen = (r) => Object.values(r.activity || {}).map((a) => a.last).filte
                             <td class="px-3 py-3 text-slate-400">{{ date(i.issued_at) }}</td>
                             <td class="px-3 py-3 text-right text-slate-300">{{ eur(i.ht) }}</td>
                             <td class="px-3 py-3 text-right font-semibold text-white">{{ eur(i.ttc) }}</td>
-                            <td class="px-5 py-3 text-right"><a :href="route('invoices.show', i.id)" target="_blank" class="text-xs text-slate-400 hover:text-white">Voir ↗</a></td>
+                            <td class="whitespace-nowrap px-5 py-3 text-right"><a :href="route('invoices.show', i.id)" target="_blank" class="text-xs text-slate-400 hover:text-white">Voir ↗</a><a :href="route('invoices.pdf', i.id)" class="ml-3 text-xs font-semibold text-brand-400 hover:text-brand-300">PDF ↓</a></td>
                         </tr>
                         <tr v-if="!rows.length"><td colspan="7" class="px-5 py-10 text-center text-slate-500">Aucune facture.</td></tr>
                     </tbody>
