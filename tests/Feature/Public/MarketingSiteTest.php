@@ -48,6 +48,9 @@ class MarketingSiteTest extends TestCase
         $this->get('https://joow.fr/site-internet/fleuriste/lyon')->assertNotFound();
         $this->get('https://joow.fr/site-internet/plombier')->assertSee('/site-internet/plombier/lyon', false);
         $this->get('https://joow.fr/fonctionnalites/inconnue')->assertNotFound();
+        // Page Référencement SEO & GEO
+        $this->get('https://joow.fr/referencement-seo-geo')->assertOk()->assertSee('Cité par les IA', false)->assertSee('"@type":"FAQPage"', false)->assertSee('Demander à l\'IA', false);
+        $this->get('https://joow.fr/')->assertSee('/referencement-seo-geo', false);
     }
 
     public function test_blog_posts_render_from_markdown_with_article_schema(): void

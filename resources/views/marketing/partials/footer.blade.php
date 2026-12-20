@@ -10,6 +10,7 @@
             <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Produit</p>
             <ul class="mt-4 space-y-2 text-sm">
                 @foreach(array_slice(config('marketing.features'), 0, 7, true) as $k => $f)<li><a href="{{ route('marketing.feature', $k) }}" class="text-slate-300 hover:text-white">{{ $f['title'] }}</a></li>@endforeach
+                <li><a href="{{ route('marketing.seo') }}" class="text-slate-300 hover:text-white">Référencement SEO &amp; GEO</a></li>
                 <li><a href="{{ route('marketing.pricing') }}" class="text-slate-300 hover:text-white">Tarifs</a></li>
                 <li><a href="{{ route('marketing.examples') }}" class="text-slate-300 hover:text-white">Exemples</a></li>
             </ul>

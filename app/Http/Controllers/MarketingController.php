@@ -58,6 +58,21 @@ class MarketingController extends Controller
         ]);
     }
 
+    public function seo()
+    {
+        return view('marketing.pages.seo', [
+            'faq' => [
+                ['q' => 'Garantissez-vous la première page de Google ?', 'a' => 'Non, et personne ne peut le garantir honnêtement : le classement dépend de Google, de la concurrence dans votre ville et de votre fiche Google. Joow met en place tout ce qui dépend de votre site et vous indique les actions qui ont le plus d\'effet.'],
+                ['q' => 'Le module Référencement est-il inclus ?', 'a' => 'Oui, dans toutes les formules. L\'analyse et le score sont gratuits et illimités. Chaque correction automatique par l\'IA (titre et description, descriptions d\'images, expressions clés) utilise 1 crédit IA, pris sur les crédits inclus dans votre formule.'],
+                ['q' => 'Qu\'est-ce que le GEO ?', 'a' => 'Le GEO (Generative Engine Optimization) consiste à rendre votre site facile à comprendre et à citer pour les assistants IA comme ChatGPT, Gemini ou Perplexity : informations factuelles, structurées et cohérentes avec votre fiche Google.'],
+                ['q' => 'Mon aperçu gratuit est-il visible sur Google ?', 'a' => 'Non. Tant que le site n\'est pas mis en ligne, il est volontairement fermé aux moteurs de recherche. Dès la publication, le plan du site est généré et les moteurs peuvent l\'explorer.'],
+                ['q' => 'Combien de temps avant d\'apparaître sur Google ?', 'a' => 'Cela dépend de Google : la découverte d\'un nouveau site prend en général de quelques jours à quelques semaines, et la progression dans les résultats se construit sur plusieurs mois. Une fiche Google Business Profile complète et des avis réguliers accélèrent le référencement local.'],
+                ['q' => 'Et ma fiche Google Business Profile ?', 'a' => 'Elle reste le premier levier du référencement local. Joow reprend ses informations et ses avis sur votre site pour que tout soit cohérent, et le module vous rappelle de la compléter si les avis manquent.'],
+            ],
+            'seo' => ['title' => 'Référencement SEO & GEO : un site trouvé sur Google et cité par les IA — Joow', 'description' => 'Chaque site Joow est optimisé pour Google et les moteurs de réponse IA : données structurées, plan du site, titres rédigés par l\'IA, et un module qui note votre site sur 100.'],
+        ]);
+    }
+
     public function sectors()
     {
         return view('marketing.pages.sectors', [
@@ -202,7 +217,7 @@ class MarketingController extends Controller
     {
         $base = 'https://'.config('marketing.host', 'joow.fr');
         $urls = [['loc' => $base.'/', 'priority' => '1.0', 'freq' => 'weekly']];
-        foreach (['marketing.features', 'marketing.sectors', 'marketing.examples', 'marketing.pricing', 'marketing.blog', 'marketing.faq', 'marketing.about', 'marketing.contact'] as $r) {
+        foreach (['marketing.features', 'marketing.seo', 'marketing.sectors', 'marketing.examples', 'marketing.pricing', 'marketing.blog', 'marketing.faq', 'marketing.about', 'marketing.contact'] as $r) {
             $urls[] = ['loc' => $base.route($r, [], false), 'priority' => '0.8', 'freq' => 'weekly'];
         }
         foreach (array_keys(config('marketing.features')) as $f) {

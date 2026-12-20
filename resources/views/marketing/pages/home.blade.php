@@ -159,7 +159,7 @@
                             <p class="line-clamp-2 text-xs text-slate-400">Trois chambres de charme dans un mas en pierre, petit-déjeuner maison et piscine au milieu des oliviers, à 5 min d'Uzès. Réservez en ligne.</p>
                         </div>
                     </div>
-                    <a href="{{ route('marketing.feature', 'seo-local') }}" class="mt-4 inline-flex text-sm font-semibold text-brand-400 hover:text-brand-300">Tout sur le référencement local →</a>
+                    <a href="{{ route('marketing.seo') }}" class="mt-4 inline-flex text-sm font-semibold text-brand-400 hover:text-brand-300">Tout sur le référencement SEO &amp; GEO →</a>
                 </div>
                 </div>
 </section>

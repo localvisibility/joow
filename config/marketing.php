@@ -10,6 +10,7 @@ return [
 
     'nav' => [
         ['label' => 'Fonctionnalités', 'route' => 'marketing.features'],
+        ['label' => 'Référencement', 'route' => 'marketing.seo'],
         ['label' => 'Métiers', 'route' => 'marketing.sectors'],
         ['label' => 'Exemples', 'route' => 'marketing.examples'],
         ['label' => 'Tarifs', 'route' => 'marketing.pricing'],

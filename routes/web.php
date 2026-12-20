@@ -42,6 +42,7 @@ Route::middleware(\App\Http\Middleware\MarketingHost::class)->name('marketing.')
     Route::get('/decouvrir', [\App\Http\Controllers\MarketingController::class, 'home'])->name('home');
     Route::get('/fonctionnalites', [\App\Http\Controllers\MarketingController::class, 'features'])->name('features');
     Route::get('/fonctionnalites/{slug}', [\App\Http\Controllers\MarketingController::class, 'feature'])->name('feature');
+    Route::get('/referencement-seo-geo', [\App\Http\Controllers\MarketingController::class, 'seo'])->name('seo');
     Route::get('/metiers', [\App\Http\Controllers\MarketingController::class, 'sectors'])->name('sectors');
     Route::get('/site-internet/{key}', [\App\Http\Controllers\MarketingController::class, 'sector'])->name('sector');
     Route::get('/site-internet/{sector}/{city}', [\App\Http\Controllers\MarketingController::class, 'local'])->name('local');
